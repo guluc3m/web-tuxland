@@ -72,7 +72,7 @@ if (gl) {
     const entra = i >= 0 || (quieto.matches && t0 < Infinity) ? 1 : Math.min(1, Math.max(0, (ahora - t0) / 1100)); calor += (dentro - calor) * .14; if (Math.abs(dentro - calor) < .01) calor = dentro;
     [[a, u.rA, u.fA, 0], [b, u.rB, u.fB, 1]].forEach(([s, r, f, n]) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, s.x); gl.uniform4fv(r, caja(s)); gl.uniform3fv(f, s.f); });
     gl.uniform2f(u.res, W, H); gl.uniform2f(u.raton, rx * dpr, ry * dpr); gl.uniform1f(u.cel, Math.round([3, 9, 5][modo] * dpr)); gl.uniform1f(u.t, t); gl.uniform1f(u.span, span); gl.uniform1f(u.entra, entra); gl.uniform1f(u.calor, calor); gl.uniform1f(u.lleno, ll); gl.uniform1i(u.modo, modo);
-    gl.uniform1f(u.fot, quieto.matches ? 0 : Math.floor(ahora / 190) % 3); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform1f(u.fot, quieto.matches ? 0 : Math.floor(ahora / 330) % 3); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if ((entra < 1 && t0 < Infinity) || calor !== dentro) pide();
   }
   document.documentElement.classList.add("gl"); addEventListener("scroll", pide, { passive: true }); addEventListener("resize", pide);

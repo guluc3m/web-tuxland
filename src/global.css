@@ -24,9 +24,9 @@ h1, h2, p { text-wrap: balance; }
 .gl .fondo { visibility: hidden; }
 .escena { position: absolute; top: 0; left: 50%; width: var(--u); height: var(--alto); translate: -50% var(--arriba); }
 .grupo { position: absolute; }
-.tira { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; animation: pelea 1.7s steps(1) infinite; }
-.teclado .tira { animation-duration: 1.9s; animation-delay: -.5s; }
-.mando .tira { animation-duration: 1.8s; animation-delay: -1.1s; }
+.tira { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; animation: pelea 1.2s steps(1) infinite; }
+.teclado .tira { animation-duration: 1.35s; animation-delay: -.4s; }
+.mando .tira { animation-duration: 1.28s; animation-delay: -.8s; }
 /* péndulo: se para en los extremos y siempre pasa por el dibujo del medio */
 @keyframes pelea { 0%, 42%, 92% { object-position: 0 0; } 8% { object-position: 50% 0; } 58% { object-position: 100% 0; } }
 .logo { position: absolute; top: clamp(1rem, 3svh, 2rem); left: var(--lado); width: clamp(6rem, 9vw, 9rem); height: auto; }
@@ -56,8 +56,8 @@ h1, h2, p { text-wrap: balance; }
 .tapa { display: inline-block; overflow: clip; overflow-clip-margin: .1em; vertical-align: top; }
 p.tapa { display: block; }
 .tapa > span { display: inline-block; }
-.gl .tapa > span { translate: 0 -115%; transition: translate .5s cubic-bezier(.7, 0, .84, 0); }
-.gl .dentro .tapa > span { translate: 0 0; transition: translate 1.1s var(--curva) calc(var(--i) * 90ms); }
+.gl .tapa > span { translate: 0 -115%; transition: translate .25s cubic-bezier(.7, 0, .84, 0); }
+.gl .dentro .tapa > span { translate: 0 0; transition: translate .65s var(--curva) calc(var(--i) * 50ms); }
 .juego h2 { font-weight: 400; font-size: clamp(2.5rem, 6vw, 6rem); line-height: .98; letter-spacing: -.03em; }
 .juego p { margin-top: 1.25rem; font-size: clamp(1.5rem, 1.9vw, 1.75rem); line-height: 1.3; }
 

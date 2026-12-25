@@ -61,6 +61,7 @@ if (gl) {
   const vacia = textura(), pista = $(".pista"), fondo = $("img.fondo");
   Promise.allSettled([fondo, ...document.querySelectorAll(".tira")].map((i) => i.decode())).then(() => $(".escena").classList.add("ya")); // los Tuxes salen cuando están todos
   // t0: la entrada empieza cuando llega el cuadro. y persigue al scroll con inercia
+  const tira = [...document.querySelectorAll(".tira-juegos a")]; let visto = -2; for (const b of document.querySelectorAll("[data-copia]")) b.onclick = () => navigator.clipboard.writeText(b.dataset.copia).then(() => { b.textContent = "Copiada"; });
   let y = scrollY, antes = 0, t0 = Infinity, pedido = 0, dpr = 1, enJuegos = false, largo = 0, borde = 0;
   // escenas: la portada, el rojo en que se deshace y una por cada sección con data-fondo
   const escena = (f, img, lugar, el) => ({ el, img, lugar, f: rgb(f), T: TONOS[f].flatMap(rgb), x: img ? textura(img) : vacia, l: lugar ? textura(lugar) : vacia });
@@ -78,6 +79,8 @@ if (gl) {
       s.el.classList.toggle("cerca", y > 0 && s.y - y < h * 2.5 && x < 1);
       if (e > 0 && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
     });
+    // la barra del navegador y la tira de juegos siguen a la escena
+    if (i !== visto) { visto = i; document.querySelector("meta[name=theme-color]").content = i < 0 ? "#04262a" : secciones[i].el.dataset.fondo; tira.forEach((a, n) => a.toggleAttribute("aria-current", n === i)); tira[0].parentElement.classList.toggle("fuera", i < 0); }
     // bordes de la franja, en altura desde abajo. En la portada acaba justo bajo el borde del rótulo (borde), como en el cartel
     const enPortada = i < 0, t = enPortada ? tope(y / Math.max(1, largo - h)) : llega[i], a = enPortada ? pintura : secciones[i - 1] ?? rojo, b = enPortada ? rojo : secciones[i];
     // en el móvil se abre mucho menos: un tercio de la pantalla como mucho

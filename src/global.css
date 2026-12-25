@@ -16,7 +16,7 @@ h1, h2, p { text-wrap: balance; }
 .saltar:focus { top: 1rem; }
 
 /* portada: la pintura se queda fija mientras se deshace en el rojo */
-.pista { height: 190svh; --borde: .4; }
+.pista { height: 190svh; --borde: .31; }
 .portada { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 var(--lado) clamp(1rem, 3svh, 2rem); --u: min(100vw, 155svh); --alto: calc(var(--u) * .4982); --arriba: clamp(-3rem, -4svh, 0rem); }
 /* el cuadro cubre siempre la pantalla hasta los pies de los Tuxes, sin repetirse */
 .fondo { position: absolute; top: 0; left: 50%; translate: -50% 0; max-width: none; width: max(100vw, calc((var(--arriba) + var(--alto)) / .4982)); height: auto; }

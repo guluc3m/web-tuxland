@@ -50,7 +50,7 @@ Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tr
 
 ## Movimiento
 
-- **Tramado** (`tramado.js`): es la transición de toda la página: la escena nueva sube comiéndose a la anterior, siguiendo al scroll con un poco de inercia. Solo bloques enteros de 12 px (8 en móvil), cada uno al azar y más densos hacia abajo, como en el cartel. **La franja no tiene altura fija:** nace estrecha y se abre, porque su borde de arriba corre más que el de abajo, hasta ocupar casi toda la pantalla y cerrarse. Un bloque cambiado no vuelve atrás. Más grandes no: Héctor los probó a 16 px y no le gustaron.
+- **Tramado** (`tramado.js`): es la transición de toda la página: la escena nueva sube comiéndose a la anterior, siguiendo al scroll con un poco de inercia. Solo bloques enteros de 12 px (8 en móvil), cada uno al azar y más densos hacia abajo, como en el cartel. **La franja no tiene altura fija:** nace estrecha y se abre, porque su borde de arriba corre más que el de abajo, hasta ocupar casi toda la pantalla y cerrarse. En el móvil se abre bastante menos, un tercio de la pantalla (Héctor, 2026-12-25). Un bloque cambiado no vuelve atrás. Más grandes no: Héctor los probó a 16 px y no le gustaron.
 - **Papel granulado:** los fondos llevan un grano de puntitos sueltos, como el de las pegatinas del GUL, **muy leve**: solo para que el color no sea del todo liso. Sin arrugas, fibras ni relieve. Los Tuxes no lo llevan.
 - **Manchas:** pequeñas y discretas. Dentro, tres tonos del fondo de su sección (`TONOS`) en matriz de Bayer, **nunca blanco**.
 - **Juegos:** la escena se queda clavada y se deshace en la siguiente; el Tux se mueve más que su sitio, y eso da profundidad. En móvil, Tux y texto suben juntos.

@@ -79,7 +79,9 @@ if (gl) {
     });
     // bordes de la franja, en altura desde abajo. En la portada parte de --borde, donde empieza el rótulo
     const enPortada = i < 0, t = enPortada ? tope(y / Math.max(1, largo - h)) : llega[i], a = enPortada ? pintura : secciones[i - 1] ?? rojo, b = enPortada ? rojo : secciones[i];
-    const b0 = enPortada ? 1 - borde : 0, a0 = enPortada ? b0 + .24 : 0, abajo = b0 + (1 - b0) * t ** 2.6, arriba = a0 + (2.1 - a0) * t ** 1.15 + .001;
+    // en el móvil se abre mucho menos: un tercio de la pantalla como mucho
+    const [abre, corre, tarda] = w < 700 || h < 480 ? [.16, 1.32, 1.5] : [.24, 2.1, 2.6];
+    const b0 = enPortada ? 1 - borde : 0, a0 = enPortada ? b0 + abre : 0, abajo = b0 + (1 - b0) * t ** tarda, arriba = a0 + (corre - a0) * t ** 1.1 + .001;
     const entra = i >= 0 || (quieto.matches && t0 < Infinity) ? 1 : tope((ahora - t0) / 1100);
     [[a, "A", 0], [b, "B", 1]].forEach(([s, l, n]) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, s.x); gl.activeTexture(gl.TEXTURE2 + n); gl.bindTexture(gl.TEXTURE_2D, s.l); gl.uniform4fv(u["r" + l], caja(s.img)); gl.uniform4fv(u["s" + l], caja(s.lugar)); gl.uniform3fv(u["f" + l], s.f); gl.uniformMatrix3fv(u["t" + l], false, s.T); });
     // vaivén de péndulo: se para en los extremos y siempre pasa por el dibujo del medio (0)

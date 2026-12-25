@@ -50,8 +50,12 @@ Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tr
 
 ## Movimiento
 
-- **Tramado** (`tramado.js`): es la transición de toda la página y sigue al scroll. No se le suman otras apariciones.
-- **Tuxes:** tres fotogramas como mucho, a saltos. Cada uno a su ritmo. Se mueven poco: una sola articulación y unos grados, como en la portada; cuerpo, cara y pies quietos. La pincelada sí cambia de un fotograma a otro, como si se repintara el cuadro.
+- **Tramado** (`tramado.js`): es la transición de toda la página y sigue al scroll con un poco de inercia. Matriz ordenada 8×8 limpia, sin ruido; celda de 4 px (3 en móvil). Solo usa tres tonos del fondo de su sección (`TONOS`): **nunca blanco**.
+- **Juegos:** la escena se queda clavada y se deshace en la siguiente; el Tux se mueve más que su sitio, y eso da profundidad. En móvil, Tux y texto suben juntos.
+- **Títulos:** suben con el scroll como texto normal. Sin destaparse, sin aparecer.
+- **Cursor:** círculo tramado de 80 px de radio, fijo en cualquier pantalla.
+- **Rendimiento:** el lienzo lee una sola imagen por píxel; las variables de CSS van en la sección visible, nunca en `:root`.
+- **Tuxes:** tres fotogramas como mucho, a saltos y en péndulo: extremo, medio, otro extremo, medio. Cada uno a su ritmo. Se mueven poco: una sola articulación y unos grados, como en la portada; cuerpo, cara y pies quietos. La pincelada sí cambia de un fotograma a otro, como si se repintara el cuadro.
 - **Hover** solo donde hay ratón; nada depende de él.
 - Con «reducir movimiento», fotograma quieto y sin entrada. Sin WebGL, la página se ve entera con sus imágenes.
 
@@ -65,6 +69,7 @@ El servidor es flojo: la portada no pasa de 200 KB en móvil ni de 300 en escrit
 
 - Los originales van en `src/assets/` en WebP a calidad 95; Astro saca de ahí el AVIF (calidad 38) y los tamaños. Nunca un `<img>` directo a un original.
 - Solo la portada carga de entrada. Lo demás, `loading="lazy"`.
+- Detrás de cada Tux, una mancha con el sitio de su juego (`src/assets/lugares/`, hechos con `arte/web/lugares.sh`): grises de 480 px que el lienzo trama en vivo. Diseños propios. No hay texto encima.
 - El fondo cubre la pantalla y no se repite ni se refleja. Las figuras van aparte, con su pedestal.
 
 ## Tuxes
@@ -76,8 +81,9 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - Cartel: paleta 6 (cian oscuro contra rojo), óleo romántico y marco A. Descartados los iconos y los ornamentos.
 - 2026-12-25: portada a partir del pie «Wild Hunt» que mandó Héctor, sin su rúbrica, sus círculos ni sus coordenadas.
 - 2026-12-25: horarios y equipos en subpáginas o tarjetas que se abren, por decidir. No se sigue al pie de la letra el boceto de z4na14.
-- 2026-12-25: tres tramados en prueba (grabado, píxel, semitono). Cuando se elija uno, se quitan los otros y el selector.
+- 2026-12-25: elegido el tramado Grabado, sin blanco. Descartados Píxel y Semitono.
+- 2026-12-25: Tuxes de los juegos más pequeños, con su sitio detrás. Rechazado el título que se destapaba.
 - 2026-12-25: reglas de trabajo adaptadas de HackUC3M. Se trae el método, no su estética.
 - 2026-12-25: rechazadas las primeras animaciones de los juegos, por moverse demasiado, y sus objetos, por no parecer óleo. Todo lo que acompaña a un Tux se pinta como él. Héctor aprueba el boceto animado en la página antes del render final.
-- 2026-12-25: Counter Strike, sentado como el Tux clásico y apuntando con el teclado. Pokémon, brazo de largo natural y dos criaturas propias, con su propia bola: nada de personajes ni objetos de Nintendo.
+- 2026-12-25: Counter Strike, sentado como el Tux clásico y apuntando con el teclado. Pokémon, brazo de largo natural y sin criaturas.
 - 2026-12-25: Pokémon, Tux solo y con la bola roja y crema (`arte/mandos/bola`) en lugar de la cápsula: lo decide Héctor.

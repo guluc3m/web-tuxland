@@ -1,0 +1,80 @@
+# Diseño de Tuxland
+
+El cartel hecho web: Tuxes al óleo con mandos en la mano, que el rojo se va comiendo en tramado al bajar.
+
+## Que no parezca hecho por una IA
+
+La prueba: si cambias el logo y los colores y la página serviría para otro evento, está mal. Cada decisión sale del cartel, de los Tuxes o de los juegos.
+
+**No se hace**
+
+- Tarjetas redondeadas con sombra, rejillas de tres tarjetas iguales, cristal esmerilado, degradados de adorno, brillos de neón.
+- Etiqueta pequeña encima de cada título, títulos con una palabra de otro color, numeración 01/02/03 sin que haya un orden real.
+- Iconos genéricos, emojis, insignias, pastillas, coordenadas, cruces de registro y demás marcas técnicas de adorno.
+- Todo centrado y con el mismo aire. La misma aparición de abajo arriba en cada bloque.
+- Frases de relleno: «vive la experiencia», «no es solo X, es Y», tríos de adjetivos, chistes que no dicen nada. Si una frase no da un dato, se quita.
+- Cifras, testimonios, patrocinadores o logos inventados.
+- Una plantilla o componente de fuera pegado tal cual.
+
+**Se hace**
+
+- Una idea fuerte por pantalla: escala grande, pocas cosas y mucho sitio.
+- Imágenes propias, con los mismos modelos, pincel y luz que el cartel.
+- Variar la composición entre secciones; que no sea la misma con otro fondo.
+- Textos cortos con información: qué, cuándo, dónde, cómo apuntarse.
+- Proponer dos o tres opciones distintas y acabadas, no diez parecidas.
+
+## Color
+
+Los valores se escriben en `:root` de `src/global.css`; el fondo de cada juego, en `src/datos.json`, con uno de estos.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--rojo` | `#e62d1f` | Color de la web, el que se come el cuadro |
+| `--rojo-oscuro` | `#b22218` | Sombra del rótulo |
+| `--crema` | `#f4efe5` | Texto y botón |
+| `--negro` | `#040709` | Texto del botón, cierre |
+| `--cian` | `#04262a` | Fondo del cuadro, inverso del rojo |
+| `--cian-claro` | `#8fecef` | Foco |
+
+Crema sobre rojo da 3,85:1, así que ahí el texto va a 24 px o más. El pequeño va sobre negro o cian. Nada de texto encima del tramado en reposo.
+
+## Letra
+
+- **Share Tech Mono** para todo, en un solo peso. La jerarquía la da el tamaño.
+- **TUXLAND** es un dibujo (`Rotulo.astro`), celda a celda. La fuente del rótulo no se usa en nada más.
+
+## Forma
+
+Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tramado; no se añaden píxeles de adorno.
+
+## Movimiento
+
+- **Tramado** (`tramado.js`): es la transición de toda la página y sigue al scroll. No se le suman otras apariciones.
+- **Tuxes:** tres fotogramas como mucho, a saltos. Cada uno a su ritmo.
+- **Hover** solo donde hay ratón; nada depende de él.
+- Con «reducir movimiento», fotograma quieto y sin entrada. Sin WebGL, la página se ve entera con sus imágenes.
+
+## Móvil
+
+Es la versión principal, no un recorte de la de escritorio: los cuatro Tuxes se juntan para caber enteros. Zonas táctiles de 44 px, sin scroll horizontal, `svh` para lo que ocupa la pantalla.
+
+## Imágenes y peso
+
+El servidor es flojo: la portada no pasa de 200 KB en móvil ni de 300 en escritorio.
+
+- Los originales van en `src/assets/` en WebP a calidad 95; Astro saca de ahí el AVIF (calidad 38) y los tamaños. Nunca un `<img>` directo a un original.
+- Solo la portada carga de entrada. Lo demás, `loading="lazy"`.
+- El fondo cubre la pantalla y no se repite ni se refleja. Las figuras van aparte, con su pedestal.
+
+## Tuxes
+
+Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natural. Mandos modelados con detalle y sin marcas. No se mueve la colocación del cartel.
+
+## Decisiones
+
+- Cartel: paleta 6 (cian oscuro contra rojo), óleo romántico y marco A. Descartados los iconos y los ornamentos.
+- 2026-12-25: portada a partir del pie «Wild Hunt» que mandó Héctor, sin su rúbrica, sus círculos ni sus coordenadas.
+- 2026-12-25: horarios y equipos en subpáginas o tarjetas que se abren, por decidir. No se sigue al pie de la letra el boceto de z4na14.
+- 2026-12-25: tres tramados en prueba (grabado, píxel, semitono). Cuando se elija uno, se quitan los otros y el selector.
+- 2026-12-25: reglas de trabajo adaptadas de HackUC3M. Se trae el método, no su estética.

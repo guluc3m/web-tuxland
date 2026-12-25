@@ -1,0 +1,12 @@
+{
+  "fecha": "16 de marzo",
+  "aula": "7.0.J06",
+  "inscripcion": null,
+  "juegos": [
+    { "id": "cs2", "nombre": "Counter Strike 2", "horario": null, "fondo": "#04262a", "alt": "Tux con cascos disparando con un teclado" },
+    { "id": "mariokart", "nombre": "Mario Kart 8", "horario": null, "fondo": "#040709", "alt": "Tux conduciendo un kart con un mando de Wii como volante" },
+    { "id": "osu", "nombre": "osu!", "horario": null, "fondo": "#e62d1f", "alt": "Tux jugando a osu! con tableta y lápiz" },
+    { "id": "pokemon", "nombre": "Pokémon Showdown", "horario": null, "fondo": "#04262a", "alt": "Tux lanzando una bola de captura" },
+    { "id": "rocketleague", "nombre": "Rocket League", "horario": null, "fondo": "#e62d1f", "alt": "Tux con un mando de PS4 chutando un balón enorme" }
+  ]
+}

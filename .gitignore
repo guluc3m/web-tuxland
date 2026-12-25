@@ -1,0 +1,5 @@
+arte/
+node_modules/
+dist/
+.astro/
+cosa.svg

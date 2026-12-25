@@ -1,0 +1,74 @@
+---
+import "@fontsource/share-tech-mono/400.css";
+import "../global.css";
+import { Picture } from "astro:assets";
+import Rotulo from "../components/Rotulo.astro";
+import datos from "../datos.json";
+import portada from "../portada.json";
+import gul from "../assets/gul.png";
+const de = (m: Record<string, { default: ImageMetadata }>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k.match(/(\w+)\.webp$/)![1], v.default]));
+const figuras = de(import.meta.glob("../assets/portada/*.webp", { eager: true }));
+const tuxes = de(import.meta.glob("../assets/juegos/*.webp", { eager: true }));
+// AVIF (o WebP) al tamaño de cada pantalla. Las figuras llevan 3 fotogramas en fila: su ancho cuenta por 3 (por 2 en móvil, que con su densidad sobra)
+const fmt = { formats: [import.meta.env.DEV ? "webp" : "avif"], fallbackFormat: "webp" } as const; // en desarrollo, WebP: el AVIF se comprime en cada visita
+const pc = (v: number) => `${v * 100}%`;
+const titulo = "Tuxland, la LAN party de la UC3M";
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#04262a" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{titulo}</title>
+    <meta name="description" content={`${titulo}. Entrada gratuita, ${datos.fecha}, aula ${datos.aula}.`} />
+  </head>
+  <body>
+    <a class="saltar" href="#juegos">Saltar a los juegos</a>
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <header class="pista">
+      <div class="portada">
+        <Picture {...fmt} class="fondo" src={figuras.fondo} alt="" quality={38} widths={[1200, 1700, 2200, 2850]} sizes="(max-aspect-ratio: 1) 62svh, 75vw" loading="eager" fetchpriority="high" />
+        <div class="escena" role="img" aria-label="Cuatro Tuxes peleando con mandos de consola y un teclado, en un cuadro al óleo">
+          {Object.entries(portada.grupos).map(([n, [x, y, w, h]]) => (
+            <div class={`grupo ${n}`} style={`left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(h)}`}>
+              <Picture {...fmt} class="tira" src={figuras[n]} alt="" quality={38} widths={[figuras[n].width * .4, figuras[n].width * .65, figuras[n].width].map(Math.round)} sizes={`(max-aspect-ratio: 1) calc(min(196vw, 96svh) * ${2 * w}), calc(min(100vw, 155svh) * ${3 * w})`} loading="eager" />
+            </div>
+          ))}
+        </div>
+        <Picture formats={["webp"]} fallbackFormat="webp" class="logo" src={gul} width={300} alt="GUL UC3M" loading="eager" />
+        <h1 style="width:100%;display:grid;justify-items:center"><Rotulo /></h1>
+        <div class="datos">
+          <p>la LAN party de la UC3M<br />{datos.fecha}, aula {datos.aula}</p>
+          <p><strong>ENTRADA GRATUITA</strong></p>
+          <a class="boton" href={datos.inscripcion ?? "#apuntate"}>Apúntate</a>
+        </div>
+      </div>
+    </header>
+    <main id="juegos">
+      {datos.juegos.map((j) => (
+        <section class="juego" id={j.id} data-fondo={j.fondo} style={`--fondo:${j.fondo}`}>
+          <div>
+            <div class="texto">
+              <h2>{j.nombre}</h2>
+              <p>Horario: {j.horario ?? "por confirmar"}</p>
+            </div>
+            <div class="marco">{tuxes[j.id] && <Picture {...fmt} class="tux" src={tuxes[j.id]} alt={j.alt} quality={38} widths={[1200, 1950, 3060]} sizes="(max-aspect-ratio: 1) calc(min(51svh, 95vw) * 2), calc(min(81svh, 45vw) * 3)" loading="lazy" />}</div>
+          </div>
+        </section>
+      ))}
+    </main>
+    <footer class="fin" id="apuntate" data-fondo="#040709">
+      <div>
+        <h2>Inscripción</h2>
+        {datos.inscripcion ? <a class="boton" href={datos.inscripcion}>Apúntate</a> : <p>El enlace saldrá aquí en cuanto se abra.</p>}
+      </div>
+      <small>Organiza el <a href="https://gul.uc3m.es">GUL UC3M</a>. Modelo de Tux: mysterypancake, CC BY.</small>
+    </footer>
+    <fieldset class="elige" aria-label="Tramado">
+      {["Grabado", "Píxel", "Semitono"].map((n, i) => <label><input type="radio" name="trama" value={i} checked={i === 0} /> {n}</label>)}
+    </fieldset>
+    <script>import "../tramado.js";</script>
+  </body>
+</html>

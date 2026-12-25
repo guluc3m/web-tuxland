@@ -1,0 +1,19 @@
+---
+// TUXLAND del cartel, celda a celda (sin servir la fuente). x = dónde empieza cada letra, en celdas
+const letras: [number, string[]][] = [
+  [0, ["#####", ".##..", ".##..", ".##..", ".##..", "..#.."]],
+  [5.39, ["##.#.", "##.##", "##.##", "##.##", ".####", "....#"]],
+  [11.1, ["#...#.", "##.###", ".####.", "..##..", ".####.", ".##.##", "....#."]],
+  [17.66, [".#.", "##.", "##.", "##.", "##.", ".##"]],
+  [21.21, [".###.", "##.##", "#####", "#####", "##.##", "##..#", ".#..."]],
+  [26.86, ["##..##", "###.##", "######", "##.###", "##..#.", ".#...."]],
+  [33.41, ["#####.", ".##.##", ".##.##", ".##.##", ".##.##", ".####.", "..##.."]],
+];
+const celdas = letras.flatMap(([x0, filas]) =>
+  filas.flatMap((f, y) => [...f].flatMap((c, x) => (c === "#" ? [[+(x0 + x).toFixed(2), y]] : []))));
+const sombra = celdas.map(([x, y]) => `M${x} ${y}h1v1l-1 1h-1v-1z`).join("");
+---
+<svg class="rotulo" viewBox="-1 0 40.42 8" shape-rendering="crispEdges" role="img" aria-label="Tuxland">
+  <path class="sombra" d={sombra} />
+  {celdas.map(([x, y], i) => <rect x={x} y={y} width="1.04" height="1.04" style={`--i:${(i * 37) % celdas.length}`} />)}
+</svg>

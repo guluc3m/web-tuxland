@@ -69,8 +69,8 @@ setInterval(() => {
   for (const q of lista) {
     const r = q.dentro.getBoundingClientRect(), h = innerHeight;
     if (r.top > h || r.bottom < 0) { if (q.desde) { q.desde = 0; q.pinta(0); } continue; } // fuera: vuelve al principio
-    // con el dedo se para en cualquier sitio: basta con que la pieza se vea entera
-    if (!q.desde && (clavado.matches ? r.top < h * .1 : q.el.getBoundingClientRect().bottom < h * .9)) { q.desde = ahora(); golpes.fill(-9); }
+    // con el dedo se para en cualquier sitio: la sección ya casi ha llegado y la pieza se ve entera
+    if (!q.desde && (clavado.matches ? r.top < h * .1 : r.top < h * .25 && q.el.getBoundingClientRect().bottom < h * .9)) { q.desde = ahora(); golpes.fill(-9); }
     if (q.desde) q.pinta(ahora() - q.desde);
   }
 }, 66);

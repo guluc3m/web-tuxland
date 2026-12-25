@@ -33,7 +33,7 @@ bool come(float sube, float baja, float y, float z){ return pow(clamp((sube-1.+y
 void main(){
   vec2 p = vec2(gl_FragCoord.x, base-gl_FragCoord.y), c = floor(p/cel), q = (c+.5)*cel, C = floor(c/4.); float th = bayer(c), y = (C.y+.5)*4.*cel/res.y, z = azar(C);
   // roja: con el dedo, la franja roja de la portada es parte de su escena, y encima sube la del primer juego
-  bool conRoja = roja.x>0., nace = entra*1.35-y<.35*z, es = come(arriba,abajo,y,z) || (nace && !conRoja);
+  bool conRoja = roja.x>0., nace = entra<1. && entra*1.35-y<.35*z, es = come(arriba,abajo,y,z) || (nace && !conRoja);
   vec4 x; vec3 s = vec3(0);
   if(es){ x = lee(B,rB,fot,0.,p); if(x.a<.99) s = sitio(LB,sB,fB,tB,q,c,th); } else if(conRoja && (nace || come(roja.x,roja.y,y,z))) { x = vec4(0); s = fA; } else { x = lee(A,rA,fot,lleno,p); if(x.a<.99) s = sitio(LA,sA,fA,tA,q,c,th); }
   // papel granulado, muy leve: uno de cada cuatro puntitos, más oscuro que el fondo (o más claro si el fondo es oscuro). Los Tuxes no lo llevan
@@ -87,7 +87,8 @@ if (gl) {
     });
     // la barra del navegador y la tira de juegos siguen a la escena
     const ve = clava ? i : llega.findLastIndex((v) => v > .5);
-    if (ve !== visto) { visto = ve; document.querySelector("meta[name=theme-color]").content = ve < 0 ? "#04262a" : secciones[ve].el.dataset.fondo; tira.forEach((a, n) => n === ve ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); tira[0].parentElement.classList.toggle("fuera", ve < 0); }
+    if (ve !== visto) { visto = ve; const tinta = ve < 0 ? "#04262a" : secciones[ve].el.dataset.fondo; document.querySelector("meta[name=theme-color]").content = tinta; if (!clava) raiz.style.background = tinta; // por si el dedo corre más que el lienzo
+      tira.forEach((a, n) => n === ve ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); tira[0].parentElement.classList.toggle("fuera", ve < 0); }
     // bordes de la franja, en altura desde abajo. En la portada acaba justo bajo el borde del rótulo (borde), como en el cartel
     const enPortada = clava && i < 0, k = clava ? i : Math.max(i, 0), t = enPortada ? tope(y / Math.max(1, largo - h)) : llega[k], a = k < +!clava ? pintura : secciones[k - 1] ?? rojo, b = secciones[k] ?? rojo, falta = Math.min(0, k < 0 ? 0 : cruda(secciones[k])); // falta: lo que aún está bajo la pantalla, que el lienzo sobrante ya enseña
     // en el móvil se abre mucho menos: un tercio de la pantalla como mucho

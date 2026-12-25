@@ -102,7 +102,7 @@ if (gl) {
     gl.uniform2f(u.res, W, H); const sube = y / h + 1 - borde; if (!clava && a === pintura) gl.uniform2f(u.roja, sube + .16 + y / h * .35, sube); else gl.uniform2f(u.roja, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if ((entra < 1 && t0 < Infinity) || y !== scrollY) pide();
   }
-  raiz.classList.add("gl"); addEventListener("scroll", pide, { passive: true }); addEventListener("resize", mide);
+  raiz.classList.add("gl"); addEventListener("scroll", pide, { passive: true }); addEventListener("resize", mide); clavado.addEventListener("change", mide);
   setInterval(() => { if (enJuegos && !document.hidden && !quieto.matches) pide(); }, 33);
   mide(); document.fonts.ready.then(mide);
 }

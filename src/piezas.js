@@ -9,11 +9,12 @@ const aros = [[15, 15], [40, 15], [65, 15]], golpes = [-9, -9, -9]; let seguidos
 const TURNOS = [["Tux usa sudo.", 1, .38], ["Es muy eficaz.", 1, .38], ["El rival contraataca.", .55, .38], ["Tux usa sudo.", .55, 0], ["Tux gana el combate.", .55, 0]];
 const aro = (p, x, y, r, c) => { for (let a = 0; a < DOS; a += .5 / r) p(x + r * Math.cos(a), y + r * Math.sin(a), c); };
 const PIEZAS = {
-  // la ráfaga: 27 balas que suben y se abren; el cargador se vacía debajo
+  // la ráfaga: 24 balas que suben y se abren; el cargador se vacía debajo, con su bala al lado
   cs2(p, t, luz, medio) {
-    const n = Math.min(27, Math.floor(t % 4.6 * 9));
-    for (let i = 0; i < 27; i++) p(i * 3, 27, i < 27 - n ? CREMA : medio, 1, 3);
-    for (let i = 0; i < n; i++) p(rafaga[i][0], rafaga[i][1], i > n - 3 && n < 27 ? CREMA : luz, 2, 2);
+    const n = Math.min(24, Math.floor(t % 4.6 * 9));
+    for (const [x, y, w, h, c] of [[2, 17, 1, 1, luz], [1, 18, 3, 2, luz], [0, 20, 5, 2, luz], [0, 22, 5, 5, CREMA], [1, 27, 3, 1, CREMA], [0, 28, 5, 2, CREMA]]) p(x, y, c, w, h);
+    for (let i = 0; i < 24; i++) p(8 + i * 3, 27, i < 24 - n ? CREMA : medio, 1, 3);
+    for (let i = 0; i < n; i++) p(rafaga[i][0], rafaga[i][1], i > n - 3 && n < 24 ? CREMA : luz, 2, 2);
   },
   // ocho coches en un circuito; el rojo es el de Tux
   mariokart(p, t, luz, medio) {

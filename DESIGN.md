@@ -41,7 +41,7 @@ Crema sobre rojo da 3,85:1, así que ahí el texto va a 24 px o más. El pequeñ
 
 ## Letra
 
-- **Share Tech Mono** para todo, en un solo peso. La jerarquía la da el tamaño.
+- **Share Tech Mono** para todo, en un solo peso. La jerarquía la da el tamaño. El texto bajo el título de cada sección va en cursiva (2026-12-25); los párrafos largos, no.
 - **TUXLAND** es un dibujo (`Rotulo.astro`), celda a celda. La fuente del rótulo no se usa en nada más.
 
 ## Forma

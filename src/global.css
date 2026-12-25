@@ -139,3 +139,8 @@ html:not(.gl) .tira-juegos { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .boton::before { transition: none; } }
 @media print { #lienzo, .tira-juegos, .pieza, .marco, .escena { display: none !important; } body { color: #000; background: #fff; } .pista, .portada, .juego, .juego > div, .fin { height: auto !important; min-height: 0; position: static !important; background: none !important; } .juego .texto { opacity: 1 !important; translate: none !important; } }
+
+.torneos li { white-space: nowrap; }
+@media (min-aspect-ratio: 1) { #mariokart .marco, #pokemon .marco { left: -2vw; } }
+@media (max-height: 30rem) and (min-aspect-ratio: 1) { .torneos canvas { display: none; } }
+@media (max-aspect-ratio: 1) and (max-height: 44rem) { .texto { gap: .8rem; } .juego > div { gap: 1.25rem; } .marco { height: min(31svh, 58vw); margin-top: 4svh; } .juego dl { font-size: 1rem; } }

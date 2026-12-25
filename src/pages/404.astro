@@ -1,0 +1,19 @@
+---
+// Página no encontrada: el Tux de osu! y la vuelta a la portada
+import "@fontsource/share-tech-mono/400.css";
+import "../global.css";
+import { Image } from "astro:assets";
+import tux from "../assets/juegos/osu.webp";
+---
+<!doctype html>
+<html lang="es">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="theme-color" content="#e62d1f" /><title>No está aquí · Tuxland</title></head>
+  <body>
+    <main class="perdida"><div><h1>404</h1><p>Esta página no existe.</p><a class="boton" href={import.meta.env.BASE_URL}>Ir a la portada</a></div><Image src={tux} width={1950} alt="Tux con una tableta gráfica" /></main>
+  </body>
+</html>
+<style>
+  .perdida { min-height: 100svh; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 2rem; padding: 2rem var(--lado); }
+  h1 { font-weight: 400; font-size: clamp(6rem, 18vw, 16rem); line-height: .9; letter-spacing: -.045em; } p { font-size: 1.5rem; margin: 1rem 0 2rem; }
+  img { height: min(60svh, 80vw); width: auto; aspect-ratio: 1020 / 1080; object-fit: cover; object-position: 0 0; }
+</style>

@@ -86,6 +86,8 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: elegido el tramado Grabado, sin blanco. Descartados Píxel y Semitono.
 - 2026-12-25: Héctor ve una crítica que proponía el sitio a sangre y la descarta: las manchas pequeñas se quedan, que no parezca una presentación. Lo que no le convence es la frontera del tramado.
 - 2026-12-25: franja que se abre al subir, solo con bloques grandes. Probados y rechazados: el «canto roto» (la sección tapa a la otra), la franja de altura fija y la corrupción en racimos («manchurrones»). Grano de papel en los fondos; rechazado el papel con relieve y fibras.
+- 2026-12-25: entrada de la portada (idea de wild-hunt-footer): aparece el cuadro, el rótulo se define bloque a bloque y cada Tux sale de arriba abajo por bloques. Una vez, segundo y medio.
+- 2026-12-25: logotipo en marcha (`arte/logo/`): LAN en mayúsculas y caligrafía a mano; TUX y D siguen en píxeles; la L es el isotipo. Falta que Héctor elija.
 - 2026-12-25: en cada mancha, lo que identifica el juego va donde el Tux no tapa. En Counter Strike, el Tux a la izquierda; arco, cajas y la «A» enteros.
 - 2026-12-25: inscripción con un Tux en el podio levantando un trofeo a dos manos; el trofeo sube y baja, sin girar.
 - 2026-12-25: Tuxes de los juegos más pequeños, con su sitio detrás. Rechazado el título que se destapaba.

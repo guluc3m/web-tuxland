@@ -59,6 +59,7 @@ if (gl) {
   };
   const mide = () => { for (const s of secciones) { s.y = s.el.offsetTop; s.h = s.el.offsetHeight; } largo = pista.offsetHeight; borde = ($(".rotulo").getBoundingClientRect().top - $(".portada").getBoundingClientRect().top) / lienzo.clientHeight + .03; pide(); };
   const vacia = textura(), pista = $(".pista"), fondo = $("img.fondo");
+  Promise.allSettled([fondo, ...document.querySelectorAll(".tira")].map((i) => i.decode())).then(() => $(".escena").classList.add("ya")); // los Tuxes salen cuando están todos
   // t0: la entrada empieza cuando llega el cuadro. y persigue al scroll con inercia
   let y = scrollY, antes = 0, t0 = Infinity, pedido = 0, dpr = 1, enJuegos = false, largo = 0, borde = 0;
   // escenas: la portada, el rojo en que se deshace y una por cada sección con data-fondo

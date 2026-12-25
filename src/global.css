@@ -30,6 +30,11 @@ h1, h2, p { text-wrap: balance; }
 .mando .tira { animation-duration: 1.28s; animation-delay: -.8s; }
 /* péndulo: se para en los extremos y siempre pasa por el dibujo del medio */
 @keyframes pelea { 0%, 42%, 92% { object-position: 0 0; } 8% { object-position: 50% 0; } 58% { object-position: 100% 0; } }
+/* entrada: cuando ha llegado el cuadro, cada Tux sale de arriba abajo por bloques del tamaño del tramado. La máscara es una hoja maciza de 120 bloques con el borde de abajo roto, que baja de bloque en bloque; al acabar desaparece */
+.gl .escena:not(.ya) { visibility: hidden; }
+.ya .grupo { --b: 12px; mask-size: calc(var(--b) * 24) calc(var(--b) * 132); mask-repeat: repeat-x; animation: sale 1.7s steps(132) .4s backwards; }
+.ya .teclado { animation-delay: .65s; } .ya .mando { animation-delay: .85s; }
+@keyframes sale { from, to { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 132' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h24v120H0zM0 120h1v1h-1zM1 120h1v1h-1zM2 120h1v1h-1zM3 120h1v1h-1zM4 120h1v1h-1zM5 120h1v1h-1zM6 120h1v1h-1zM7 120h1v1h-1zM8 120h1v1h-1zM9 120h1v1h-1zM10 120h1v1h-1zM11 120h1v1h-1zM12 120h1v1h-1zM13 120h1v1h-1zM14 120h1v1h-1zM15 120h1v1h-1zM16 120h1v1h-1zM17 120h1v1h-1zM18 120h1v1h-1zM19 120h1v1h-1zM21 120h1v1h-1zM22 120h1v1h-1zM23 120h1v1h-1zM0 121h1v1h-1zM1 121h1v1h-1zM2 121h1v1h-1zM3 121h1v1h-1zM4 121h1v1h-1zM5 121h1v1h-1zM6 121h1v1h-1zM7 121h1v1h-1zM8 121h1v1h-1zM9 121h1v1h-1zM10 121h1v1h-1zM11 121h1v1h-1zM12 121h1v1h-1zM13 121h1v1h-1zM14 121h1v1h-1zM15 121h1v1h-1zM16 121h1v1h-1zM17 121h1v1h-1zM18 121h1v1h-1zM19 121h1v1h-1zM20 121h1v1h-1zM21 121h1v1h-1zM22 121h1v1h-1zM0 122h1v1h-1zM1 122h1v1h-1zM3 122h1v1h-1zM4 122h1v1h-1zM5 122h1v1h-1zM6 122h1v1h-1zM7 122h1v1h-1zM8 122h1v1h-1zM9 122h1v1h-1zM10 122h1v1h-1zM11 122h1v1h-1zM13 122h1v1h-1zM14 122h1v1h-1zM15 122h1v1h-1zM16 122h1v1h-1zM17 122h1v1h-1zM20 122h1v1h-1zM21 122h1v1h-1zM22 122h1v1h-1zM23 122h1v1h-1zM0 123h1v1h-1zM3 123h1v1h-1zM4 123h1v1h-1zM5 123h1v1h-1zM6 123h1v1h-1zM7 123h1v1h-1zM8 123h1v1h-1zM9 123h1v1h-1zM10 123h1v1h-1zM12 123h1v1h-1zM13 123h1v1h-1zM14 123h1v1h-1zM16 123h1v1h-1zM17 123h1v1h-1zM18 123h1v1h-1zM22 123h1v1h-1zM23 123h1v1h-1zM0 124h1v1h-1zM3 124h1v1h-1zM4 124h1v1h-1zM5 124h1v1h-1zM6 124h1v1h-1zM7 124h1v1h-1zM8 124h1v1h-1zM9 124h1v1h-1zM10 124h1v1h-1zM11 124h1v1h-1zM12 124h1v1h-1zM13 124h1v1h-1zM16 124h1v1h-1zM19 124h1v1h-1zM0 125h1v1h-1zM1 125h1v1h-1zM2 125h1v1h-1zM4 125h1v1h-1zM5 125h1v1h-1zM6 125h1v1h-1zM7 125h1v1h-1zM8 125h1v1h-1zM9 125h1v1h-1zM10 125h1v1h-1zM11 125h1v1h-1zM12 125h1v1h-1zM13 125h1v1h-1zM14 125h1v1h-1zM17 125h1v1h-1zM18 125h1v1h-1zM19 125h1v1h-1zM20 125h1v1h-1zM21 125h1v1h-1zM2 126h1v1h-1zM3 126h1v1h-1zM4 126h1v1h-1zM5 126h1v1h-1zM7 126h1v1h-1zM8 126h1v1h-1zM11 126h1v1h-1zM13 126h1v1h-1zM18 126h1v1h-1zM19 126h1v1h-1zM20 126h1v1h-1zM0 127h1v1h-1zM1 127h1v1h-1zM8 127h1v1h-1zM11 127h1v1h-1zM12 127h1v1h-1zM13 127h1v1h-1zM14 127h1v1h-1zM22 127h1v1h-1zM23 127h1v1h-1zM0 128h1v1h-1zM1 128h1v1h-1zM8 128h1v1h-1zM14 128h1v1h-1zM23 128h1v1h-1zM0 129h1v1h-1zM1 129h1v1h-1zM4 129h1v1h-1zM10 129h1v1h-1zM11 129h1v1h-1zM13 130h1v1h-1zM16 130h1v1h-1z'/%3E%3C/svg%3E"); } from { mask-position: 0 calc(var(--b) * -132); } to { mask-position: 0 0; } }
 .logo { position: absolute; top: clamp(1rem, 3svh, 2rem); left: var(--lado); width: clamp(6rem, 9vw, 9rem); height: auto; }
 .rotulo { position: relative; width: min(100%, 104svh, 78rem); overflow: visible; }
 .rotulo rect { width: 1.04px; height: 1.04px; fill: var(--crema); animation: pon 1ms backwards; animation-delay: calc(.35s + var(--i) * 6ms); }
@@ -79,6 +84,7 @@ h1, h2, p { text-wrap: balance; }
 @media (max-aspect-ratio: 1) {
   .portada { --u: min(196vw, 96svh); --arriba: calc((111svh - 19rem - var(--alto) * .9) / 2); }
   .fondo { top: 0; }
+  .ya .grupo { --b: 8px; }
   .escena { translate: -49% var(--arriba); }
   .grupo.teclado { translate: 21% 0; }
   .grupo.mando { translate: -29% 0; }
@@ -89,4 +95,4 @@ h1, h2, p { text-wrap: balance; }
   .marco { order: -1; height: min(40svh, 70vw); }
   .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); }
 }
-@media (prefers-reduced-motion: reduce) { .tira, .rotulo * { animation: none !important; } .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); scale: none; } }
+@media (prefers-reduced-motion: reduce) { .tira, .grupo, .rotulo * { animation: none !important; } .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); scale: none; } }

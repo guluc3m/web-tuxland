@@ -80,7 +80,7 @@ if (gl) {
       if (e > 0 && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
     });
     // la barra del navegador y la tira de juegos siguen a la escena
-    if (i !== visto) { visto = i; document.querySelector("meta[name=theme-color]").content = i < 0 ? "#04262a" : secciones[i].el.dataset.fondo; tira.forEach((a, n) => a.toggleAttribute("aria-current", n === i)); tira[0].parentElement.classList.toggle("fuera", i < 0); }
+    if (i !== visto) { visto = i; document.querySelector("meta[name=theme-color]").content = i < 0 ? "#04262a" : secciones[i].el.dataset.fondo; tira.forEach((a, n) => n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); tira[0].parentElement.classList.toggle("fuera", i < 0); }
     // bordes de la franja, en altura desde abajo. En la portada acaba justo bajo el borde del rótulo (borde), como en el cartel
     const enPortada = i < 0, t = enPortada ? tope(y / Math.max(1, largo - h)) : llega[i], a = enPortada ? pintura : secciones[i - 1] ?? rojo, b = enPortada ? rojo : secciones[i];
     // en el móvil se abre mucho menos: un tercio de la pantalla como mucho

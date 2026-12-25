@@ -18,6 +18,7 @@ const fmt = { formats: [import.meta.env.DEV ? "webp" : "avif"], fallbackFormat: 
 const pc = (v: number) => `${v * 100}%`;
 const dia = new Date(datos.fechaISO).toLocaleDateString("es", { weekday: "long", timeZone: "UTC" });
 const lugar = `Aula ${datos.aula}, ${datos.campus}, ${datos.direccion.calle}, ${datos.direccion.cp} ${datos.direccion.ciudad}`;
+// hoja: los bloques con que salen los Tuxes y se rellena el botón
 const abs = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).href : ruta);
 const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titulo, description: descripcion, url: abs(""), image: abs("og.jpg"), "image:width": "1200", "image:height": "630", "image:alt": "Cuatro Tuxes al óleo con mandos y un teclado sobre el rótulo TUXLAND" };
 ---
@@ -79,10 +80,10 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
           <h2>{dia} {datos.fecha}</h2>
           <p class="resumen">Aula {datos.aula}, {datos.campus}<br />{datos.direccion.calle}<br />{datos.direccion.cp} {datos.direccion.ciudad}</p>
           <p class="acciones"><a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${datos.direccion.calle}, ${datos.direccion.ciudad}`)}`}>Ver en el mapa</a> <button data-copia={lugar}>Copiar dirección</button> <a href="tuxland.ics" download>Añadir al calendario</a></p>
-          <div class="torneos"><ul>{datos.juegos.map((j) => <li><a href={`#${j.id}`}>{j.nombre}</a></li>)}</ul><canvas data-pieza="cuadro" width="46" height="32" aria-hidden="true"></canvas></div>
+          <ul class="torneos">{datos.juegos.map((j) => <li><a href={`#${j.id}`}>{j.nombre}</a></li>)}</ul>
           {datos.inscripcion ? <a class="boton" href={datos.inscripcion}>Apúntate</a> : <p class="aviso">La inscripción aún no está abierta. Se avisará en el <a href="https://www.instagram.com/guluc3m/">Instagram del GUL</a>.</p>}
         </div>
-        <Tux id="trofeo" alt="Tux celebrando con un trofeo en alto" />
+        <div class="podio"><Tux id="trofeo" alt="Tux celebrando con un trofeo en alto" /><canvas data-pieza="cuadro" width="64" height="21" aria-hidden="true"></canvas></div>
       </div>
       <div class="pie"><small>Organiza el <a href="https://gul.uc3m.es">GUL UC3M</a>. Modelo de Tux: mysterypancake, CC BY.</small>
         <small>made with <svg viewBox="0 0 7 6" role="img" aria-label="cariño" shape-rendering="crispEdges"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" /></svg> by <a href="https://github.com/toriomg">toriomg</a></small></div>

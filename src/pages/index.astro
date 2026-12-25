@@ -1,16 +1,15 @@
 ---
 import "@fontsource/share-tech-mono/400.css";
 import "../global.css";
-import { Image, Picture } from "astro:assets";
+import { Picture } from "astro:assets";
 import Rotulo from "../components/Rotulo.astro";
+import Tux from "../components/Tux.astro";
 import datos from "../datos.json";
 import { titulo, descripcion, resumen, evento } from "../seo";
 import portada from "../portada.json";
 import gul from "../assets/gul.png";
 const de = (m: Record<string, { default: ImageMetadata }>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k.match(/(\w+)\.webp$/)![1], v.default]));
 const figuras = de(import.meta.glob("../assets/portada/*.webp", { eager: true }));
-const tuxes = de(import.meta.glob("../assets/juegos/*.webp", { eager: true }));
-const lugares = de(import.meta.glob("../assets/lugares/*.webp", { eager: true }));
 // AVIF (o WebP) al tamaño de cada pantalla. Las figuras llevan 3 fotogramas en fila: su ancho cuenta por 3 (por 2 en móvil, que con su densidad sobra)
 const calidad = import.meta.env.DEV ? 70 : 38;
 const fmt = { formats: [import.meta.env.DEV ? "webp" : "avif"], fallbackFormat: "webp" } as const; // en desarrollo, WebP: el AVIF se comprime en cada visita
@@ -62,19 +61,19 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
               <h2>{j.nombre}</h2>
               <p>Horario: {j.horario ?? "por confirmar"}</p>
             </div>
-            <div class="marco">
-              {lugares[j.id] && <Image class="lugar" src={lugares[j.id]} alt="" width={480} quality={60} loading="lazy" />}
-              {tuxes[j.id] && <Picture {...fmt} class="tux" src={tuxes[j.id]} alt={j.alt} quality={calidad} widths={[1200, 1950, 3060]} sizes="(max-aspect-ratio: 1) calc(min(38svh, 66vw) * 2), calc(min(53svh, 29vw) * 3)" loading="lazy" />}
-            </div>
+            <Tux id={j.id} alt={j.alt} />
           </div>
         </section>
       ))}
     </main>
     <footer class="fin" id="apuntate" data-fondo="#040709">
       <div>
-        <p class="resumen">{resumen}</p>
-        <h2>Inscripción</h2>
-        {datos.inscripcion ? <a class="boton" href={datos.inscripcion}>Apúntate</a> : <p>El enlace saldrá aquí en cuanto se abra.</p>}
+        <div>
+          <h2>Inscripción</h2>
+          <p class="resumen">{resumen}</p>
+          {datos.inscripcion ? <a class="boton" href={datos.inscripcion}>Apúntate</a> : <p>El enlace saldrá aquí en cuanto se abra.</p>}
+        </div>
+        <Tux id="trofeo" alt="Tux celebrando con un trofeo en alto" />
       </div>
       <small>Organiza el <a href="https://gul.uc3m.es">GUL UC3M</a>. Modelo de Tux: mysterypancake, CC BY.</small>
     </footer>

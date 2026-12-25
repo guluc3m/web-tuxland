@@ -11,7 +11,8 @@ vec4 lee(sampler2D s, vec4 r, float f, float ll, vec2 p){
   vec2 u = (p-r.xy)/r.zw;
   if(ll>.5) return textureLod(s, clamp(u,0.,1.), 0.);
   if(r.z<1. || u.x<0. || u.x>1. || u.y<0. || u.y>1.) return vec4(0);
-  return texture(s, vec2((u.x*.998+.001+f)/3., u.y));
+  // nivel a mano: con texture(), la gráfica lo calcula mal en el borde de la caja y deja una raya
+  return textureLod(s, vec2((u.x*.998+.001+f)/3., u.y), max(0., log2(float(textureSize(s,0).x)/(3.*r.z))));
 }
 vec3 grabado(vec4 c, vec3 fondo, float ll, float th){
   if(c.a<.5) return fondo;

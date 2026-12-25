@@ -16,4 +16,5 @@ Web de la LAN party del GUL UC3M. Astro estático, CSS normal, un script. Sin Re
 1. Míralo renderizado, no solo compilado: 360, 390, 768, 844×390 (tumbado) y 1440 px, arriba y a mitad de scroll.
 2. Nada desborda, ningún texto choca con una figura, ninguna figura se corta donde no toca.
 3. Prueba con textos de longitud real, sin ratón y con «reducir movimiento».
-4. Arregla lo que veas y vuelve a mirar una vez. Mejor poco y acabado que mucho a medias.
+4. Si tocas `tramado.js`, captura con la gráfica real (`arte/web/foto_gpu.mjs`): el navegador sin gráfica no enseña todos sus fallos.
+5. Arregla lo que veas y vuelve a mirar una vez. Mejor poco y acabado que mucho a medias.

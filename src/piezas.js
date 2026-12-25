@@ -1,5 +1,5 @@
 // Una pieza viva por juego, dibujada en la misma rejilla que el tramado (medio bloque por celda). Cada una espera quieta y arranca de cero al llegar a su sección
-const CREMA = "#f4efe5", ROJO = "#e62d1f", DOS = Math.PI * 2, quieto = matchMedia("(prefers-reduced-motion: reduce)");
+const CREMA = "#f4efe5", ROJO = "#e62d1f", DOS = Math.PI * 2, quieto = matchMedia("(prefers-reduced-motion: reduce)"), clavado = matchMedia("not ((pointer: coarse) or (max-aspect-ratio: 1))");
 const CIFRAS = { 2: "111001111100111", 3: "111001111001111", "-": "000000111000000" };
 // circuito propio: unos puntos unidos con curvas (Catmull-Rom), en 240 pasos
 const CURVAS = [[6, 22], [5, 9], [14, 4], [24, 8], [30, 15], [39, 14], [43, 5], [56, 3], [73, 6], [74, 15], [62, 16], [57, 21], [44, 23], [24, 23]];
@@ -69,7 +69,8 @@ setInterval(() => {
   for (const q of lista) {
     const r = q.dentro.getBoundingClientRect(), h = innerHeight;
     if (r.top > h || r.bottom < 0) { if (q.desde) { q.desde = 0; q.pinta(0); } continue; } // fuera: vuelve al principio
-    if (!q.desde && r.top < h * .1) { q.desde = ahora(); golpes.fill(-9); }
+    // con el dedo se para en cualquier sitio: basta con que la pieza se vea entera
+    if (!q.desde && (clavado.matches ? r.top < h * .1 : q.el.getBoundingClientRect().bottom < h * .9)) { q.desde = ahora(); golpes.fill(-9); }
     if (q.desde) q.pinta(ahora() - q.desde);
   }
 }, 66);

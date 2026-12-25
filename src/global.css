@@ -7,7 +7,8 @@ a { color: inherit; text-underline-offset: .25em; }
 :focus-visible { outline: 3px solid var(--cian-claro); outline-offset: 4px; }
 img, svg { display: block; }
 h1, h2, p { text-wrap: balance; }
-#lienzo { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; }
+/* se mueve con la página, y tramado.js lo recoloca en cada fotograma: así los Tuxes no se despegan del texto aunque el dedo corra más que el JS. Le sobra un 15 % arriba y abajo */
+#lienzo { position: absolute; top: 0; left: 0; width: 100%; height: 130lvh; z-index: -1; }
 /* se rellena por bloques, con la misma hoja que la entrada de los Tuxes (--hoja) */
 .boton { position: relative; z-index: 0; --b: 6px; display: inline-block; padding: .7em 1.4em; background: var(--crema); color: var(--negro); font-size: 1.25rem; text-decoration: none; transition: color .2s; }
 .boton::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--negro); mask: var(--hoja) 0 calc(var(--b) * -132) / calc(var(--b) * 24) calc(var(--b) * 132) repeat-x; transition: mask-position .35s steps(22); }
@@ -19,10 +20,9 @@ h1, h2, p { text-wrap: balance; }
 .saltar { position: absolute; z-index: 9; left: 1rem; top: -5rem; padding: .7rem 1rem; background: var(--negro); }
 .saltar:focus { top: 1rem; }
 
-/* portada: la pintura se queda fija mientras se deshace en el rojo */
 /* content-visibility: fuera de la vista, la pelea de la portada deja de gastar fotogramas */
-.pista { height: 190svh; content-visibility: auto; }
-.portada { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 var(--lado) clamp(1rem, 3svh, 2rem); --u: min(100vw, 155svh); --alto: calc(var(--u) * .4982); --arriba: clamp(-3rem, -4svh, 0rem); --suelo: calc(var(--arriba) + var(--alto)); }
+.pista { height: 110lvh; content-visibility: auto; }
+.portada { position: relative; height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 var(--lado) clamp(1rem, 3svh, 2rem); --u: min(100vw, 155svh); --alto: calc(var(--u) * .4982); --arriba: clamp(-3rem, -4svh, 0rem); --suelo: calc(var(--arriba) + var(--alto)); }
 /* el cuadro cubre siempre la pantalla hasta los pies de los Tuxes, sin repetirse. Se coloca por los pies de los pingüinos de atrás (al 71 % del cuadro), que asoman sobre la franja como en el cartel */
 .fondo { position: absolute; --ancho: max(100vw, var(--suelo) / .4982); top: min(0px, var(--suelo) * .78 - var(--ancho) * .4982 * .71); left: 50%; translate: -50% 0; max-width: none; width: var(--ancho); height: auto; }
 .gl .fondo { visibility: hidden; }
@@ -48,10 +48,10 @@ h1, h2, p { text-wrap: balance; }
 .cuando { font-size: 1.5em; line-height: 1.1; white-space: nowrap; }
 .datos strong { font-weight: 400; font-size: 1.4em; }
 
-/* un juego por pantalla */
-.juego { height: 150svh; overflow-x: clip; background: var(--fondo); }
+/* un juego por pantalla, con un respiro para la franja. En lvh: al esconderse la barra del navegador no asoma el siguiente */
+.juego { height: 110lvh; overflow-x: clip; background: var(--fondo); }
 .gl .juego, .gl .fin { background: none; }
-.juego > div { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--lado); padding: 0 var(--lado); }
+.juego > div { position: relative; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--lado); padding: 0 var(--lado); }
 .juego:nth-child(even) .texto { order: 1; }
 .marco { position: relative; height: min(56svh, 31vw); aspect-ratio: 1020 / 1080; justify-self: center; }
 .tux { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
@@ -63,12 +63,6 @@ h1, h2, p { text-wrap: balance; }
 :is(#cs2, #pokemon) .marco { top: -4svh; } :is(#mariokart, #osu, #rocketleague) .marco { top: 5svh; }
 .fin .lugar { top: -6.5%; } /* la mancha sigue bajo los pies: se ve el podio */
 .lugar, .gl .tux { visibility: hidden; }
-/* con lienzo, cada juego se queda clavado y se deshace en el siguiente: el Tux corre más que su sitio */
-.gl .juego > div { position: fixed; inset: 0; pointer-events: none; }
-.gl .juego:not(.cerca) :is(.marco, .pieza) { display: none; } .gl .juego:not(.cerca) .texto { opacity: 0; } /* el texto sigue ahí para los lectores de pantalla */
-.gl .tux { translate: 0 calc((1 - var(--e, 0)) * 16svh - var(--x, 0) * 12svh); }
-.gl .lugar { translate: 0 calc((1 - var(--e, 0)) * 6svh - var(--x, 0) * 4svh); scale: calc(.84 + var(--e, 0) * .12 + var(--q, 0) * .1); transform-origin: 50% 83%; }
-.gl .texto { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); }
 .texto { display: grid; gap: clamp(1.25rem, 3.5svh, 2.25rem); justify-items: start; }
 .juego h2 { font-weight: 400; font-size: min(7.4vw, 17svh); line-height: .88; letter-spacing: -.045em; margin-left: -.04em; max-width: 8.4ch; } #osu h2 { font-size: min(11vw, 25svh); }
 /* la pieza viva de cada juego (piezas.js): cada celda es medio bloque del tramado */
@@ -88,7 +82,6 @@ canvas[data-pieza] { display: block; image-rendering: pixelated; }
 
 .fin { position: relative; overflow-x: clip; min-height: 100svh; background: var(--negro); display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; padding: 0 var(--lado) 2rem; }
 .fin > div:first-child { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--lado); }
-.gl .fin :is(.tux, .lugar) { translate: none; scale: none; }
 .fin h2 { font-weight: 400; font-size: clamp(3.25rem, 7.4vw, 9rem); line-height: .9; letter-spacing: -.045em; max-width: 9.4ch; margin: 0 0 1.5rem -.03em; }
 /* el cuadro del torneo sube hasta el podio: quien gana es el Tux de la copa */
 .podio { display: grid; justify-items: center; gap: min(11svh, 6vw); } .podio canvas { width: min(384px, 27vw, 43svh); }
@@ -122,12 +115,25 @@ canvas[data-pieza] { display: block; image-rendering: pixelated; }
   .fin > div:first-child { grid-template-columns: 1fr; gap: 3rem; padding-top: 14svh; } .fin h2 { font-size: 17vw; }
   .podio { order: -1; gap: 3.5rem; } .podio canvas { width: 256px; }
   .marco { order: -1; height: min(33svh, 62vw); margin-top: 5svh; top: 0 !important; } #cs2 .marco { left: -14%; } :is(#mariokart, #pokemon) .marco { left: 0; }
-  .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); }
 }
 @media (max-aspect-ratio: 1) and (max-height: 44rem) {
   .juego > div { gap: 2.2rem; padding-top: 2svh; } .marco { height: min(30svh, 56vw); margin-top: 4svh; } .texto { gap: .7rem; } .pieza canvas { width: 38svh; }
 }
-@media (prefers-reduced-motion: reduce) { .tira, .grupo, .cursor, .rotulo * { animation: none !important; } .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); scale: none; } }
+@media (prefers-reduced-motion: reduce) { .tira, .grupo, .cursor, .rotulo * { animation: none !important; } }
+/* con ratón y en apaisado, la portada y cada juego se quedan clavados. Con el dedo, todo sube con la página. La misma consulta está en tramado.js y piezas.js */
+@media not ((pointer: coarse) or (max-aspect-ratio: 1)) {
+  #lienzo { position: fixed; height: 100lvh; }
+  .pista { height: 190svh; } .portada { position: sticky; top: 0; }
+  .juego { height: 150svh; } .juego > div { position: sticky; top: 0; }
+  /* con lienzo, cada juego se deshace en el siguiente: el Tux corre más que su sitio */
+  .gl .juego > div { position: fixed; inset: 0; pointer-events: none; }
+  .gl .juego:not(.cerca) :is(.marco, .pieza) { display: none; } .gl .juego:not(.cerca) .texto { opacity: 0; } /* el texto sigue ahí para los lectores de pantalla */
+  .gl .tux { translate: 0 calc((1 - var(--e, 0)) * 16svh - var(--x, 0) * 12svh); }
+  .gl .lugar { translate: 0 calc((1 - var(--e, 0)) * 6svh - var(--x, 0) * 4svh); scale: calc(.84 + var(--e, 0) * .12 + var(--q, 0) * .1); transform-origin: 50% 83%; }
+  .gl .texto { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); }
+  .gl .fin :is(.tux, .lugar) { translate: none; scale: none; }
+  @media (prefers-reduced-motion: reduce) { .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); scale: none; } }
+}
 @media print {
   #lienzo, .tira-juegos, .pieza, .podio, .marco, .escena, .fondo { display: none !important; } html, body { color: #000; background: none; }
   .pista, .portada, .juego, .juego > div, .fin { height: auto !important; min-height: 0; padding-block: 1rem; position: static !important; display: block !important; } .juego .texto { opacity: 1 !important; translate: none !important; }

@@ -8,4 +8,4 @@ const sinCache = { name: "sin-cache", configureServer: (s) => void s.middlewares
   if (q.url.startsWith("/_image")) { const w = r.writeHead; r.writeHead = (c, ...h) => { const o = h.at(-1); if (o && typeof o === "object") { for (const k in o) if (k.toLowerCase() === "cache-control") delete o[k]; } r.setHeader("cache-control", "no-cache"); return w.call(r, c, ...h); }; }
   sigue();
 }) };
-export default defineConfig({ site: datos.web ?? undefined, vite: { plugins: [sinCache] }, devToolbar: { enabled: false }, build: { inlineStylesheets: "always" } });
+export default defineConfig({ site: datos.web ?? undefined, vite: { plugins: [sinCache], build: { assetsInlineLimit: (f) => f.endsWith(".js") || undefined } }, devToolbar: { enabled: false }, build: { inlineStylesheets: "always" } });

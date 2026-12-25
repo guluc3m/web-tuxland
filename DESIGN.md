@@ -82,6 +82,8 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: portada a partir del pie «Wild Hunt» que mandó Héctor, sin su rúbrica, sus círculos ni sus coordenadas.
 - 2026-12-25: horarios y equipos en subpáginas o tarjetas que se abren, por decidir. No se sigue al pie de la letra el boceto de z4na14.
 - 2026-12-25: elegido el tramado Grabado, sin blanco. Descartados Píxel y Semitono.
+- 2026-12-25: Héctor ve una crítica que proponía el sitio a sangre y la descarta: las manchas pequeñas se quedan, que no parezca una presentación. Lo que no le convence es la frontera del tramado.
+- 2026-12-25: en cada mancha, lo que identifica el juego va donde el Tux no tapa. En Counter Strike, el Tux a la izquierda; arco, cajas y la «A» enteros.
 - 2026-12-25: inscripción con un Tux en el podio levantando un trofeo a dos manos; el trofeo sube y baja, sin girar.
 - 2026-12-25: Tuxes de los juegos más pequeños, con su sitio detrás. Rechazado el título que se destapaba.
 - 2026-12-25: reglas de trabajo adaptadas de HackUC3M. Se trae el método, no su estética.

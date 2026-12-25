@@ -11,6 +11,7 @@ const de = (m: Record<string, { default: ImageMetadata }>) => Object.fromEntries
 const figuras = de(import.meta.glob("../assets/portada/*.webp", { eager: true }));
 const tuxes = de(import.meta.glob("../assets/juegos/*.webp", { eager: true }));
 // AVIF (o WebP) al tamaño de cada pantalla. Las figuras llevan 3 fotogramas en fila: su ancho cuenta por 3 (por 2 en móvil, que con su densidad sobra)
+const calidad = import.meta.env.DEV ? 70 : 38;
 const fmt = { formats: [import.meta.env.DEV ? "webp" : "avif"], fallbackFormat: "webp" } as const; // en desarrollo, WebP: el AVIF se comprime en cada visita
 const pc = (v: number) => `${v * 100}%`;
 const abs = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).href : ruta);
@@ -35,11 +36,11 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
     <canvas id="lienzo" aria-hidden="true"></canvas>
     <header class="pista">
       <div class="portada">
-        <Picture {...fmt} class="fondo" src={figuras.fondo} alt="" quality={38} widths={[1200, 1700, 2200, 2850]} sizes="(max-aspect-ratio: 1) 62svh, 75vw" loading="eager" fetchpriority="high" />
+        <Picture {...fmt} class="fondo" src={figuras.fondo} alt="" quality={calidad} widths={[1200, 1700, 2200, 2850]} sizes="(max-aspect-ratio: 1) 62svh, 75vw" loading="eager" fetchpriority="high" />
         <div class="escena" role="img" aria-label="Cuatro Tuxes peleando con mandos de consola y un teclado, en un cuadro al óleo">
           {Object.entries(portada.grupos).map(([n, [x, y, w, h]]) => (
             <div class={`grupo ${n}`} style={`left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(h)}`}>
-              <Picture {...fmt} class="tira" src={figuras[n]} alt="" quality={38} widths={[figuras[n].width * .4, figuras[n].width * .65, figuras[n].width].map(Math.round)} sizes={`(max-aspect-ratio: 1) calc(min(196vw, 96svh) * ${2 * w}), calc(min(100vw, 155svh) * ${3 * w})`} loading="eager" />
+              <Picture {...fmt} class="tira" src={figuras[n]} alt="" quality={calidad} widths={[figuras[n].width * .4, figuras[n].width * .65, figuras[n].width].map(Math.round)} sizes={`(max-aspect-ratio: 1) calc(min(196vw, 96svh) * ${2 * w}), calc(min(100vw, 155svh) * ${3 * w})`} loading="eager" />
             </div>
           ))}
         </div>
@@ -60,7 +61,7 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
               <h2>{j.nombre}</h2>
               <p>Horario: {j.horario ?? "por confirmar"}</p>
             </div>
-            <div class="marco">{tuxes[j.id] && <Picture {...fmt} class="tux" src={tuxes[j.id]} alt={j.alt} quality={38} widths={[1200, 1950, 3060]} sizes="(max-aspect-ratio: 1) calc(min(51svh, 95vw) * 2), calc(min(81svh, 45vw) * 3)" loading="lazy" />}</div>
+            <div class="marco">{tuxes[j.id] && <Picture {...fmt} class="tux" src={tuxes[j.id]} alt={j.alt} quality={calidad} widths={[1200, 1950, 3060]} sizes="(max-aspect-ratio: 1) calc(min(51svh, 95vw) * 2), calc(min(81svh, 45vw) * 3)" loading="lazy" />}</div>
           </div>
         </section>
       ))}

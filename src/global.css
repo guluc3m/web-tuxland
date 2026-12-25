@@ -82,4 +82,4 @@ h1, h2, p { text-wrap: balance; }
   .marco { order: -1; height: min(40svh, 70vw); }
   .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); }
 }
-@media (prefers-reduced-motion: reduce) { .tira, .rotulo * { animation: none !important; } .gl .tux, .gl .lugar { translate: none; scale: none; } }
+@media (prefers-reduced-motion: reduce) { .tira, .rotulo * { animation: none !important; } .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); scale: none; } }

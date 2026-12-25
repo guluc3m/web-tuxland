@@ -15,5 +15,5 @@ const sombra = celdas.map(([x, y]) => `M${x} ${y}h1v1l-1 1h-1v-1z`).join("");
 ---
 <svg class="rotulo" viewBox="-1 0 40.42 8" shape-rendering="crispEdges" aria-hidden="true">
   <path class="sombra" d={sombra} />
-  {celdas.map(([x, y], i) => <rect x={x} y={y} width="1.04" height="1.04" style={`--i:${(i * 37) % celdas.length}`} />)}
+  {celdas.map(([x, y], i) => <rect x={x} y={y} style={`--i:${(i * 37) % celdas.length}`} />)}
 </svg>

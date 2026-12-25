@@ -1,5 +1,6 @@
 ---
 import "@fontsource/share-tech-mono/400.css";
+import letra from "@fontsource/share-tech-mono/files/share-tech-mono-latin-400-normal.woff2?url";
 import "../global.css";
 import { Picture } from "astro:assets";
 import Rotulo from "../components/Rotulo.astro";
@@ -23,6 +24,7 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#04262a" />
+    <link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />

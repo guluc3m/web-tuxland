@@ -17,7 +17,8 @@ h1, h2, p { text-wrap: balance; }
 .saltar:focus { top: 1rem; }
 
 /* portada: la pintura se queda fija mientras se deshace en el rojo */
-.pista { height: 190svh; --borde: .35; }
+/* content-visibility: fuera de la vista, la pelea de la portada deja de gastar fotogramas */
+.pista { height: 190svh; --borde: .35; content-visibility: auto; }
 .portada { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 var(--lado) clamp(1rem, 3svh, 2rem); --u: min(100vw, 155svh); --alto: calc(var(--u) * .4982); --arriba: clamp(-3rem, -4svh, 0rem); }
 /* el cuadro cubre siempre la pantalla hasta los pies de los Tuxes, sin repetirse */
 .fondo { position: absolute; top: 0; left: 50%; translate: -50% 0; max-width: none; width: max(100vw, calc((var(--arriba) + var(--alto)) / .4982)); height: auto; }
@@ -31,7 +32,7 @@ h1, h2, p { text-wrap: balance; }
 @keyframes pelea { 0%, 42%, 92% { object-position: 0 0; } 8% { object-position: 50% 0; } 58% { object-position: 100% 0; } }
 .logo { position: absolute; top: clamp(1rem, 3svh, 2rem); left: var(--lado); width: clamp(6rem, 9vw, 9rem); height: auto; }
 .rotulo { position: relative; width: min(100%, 104svh, 78rem); overflow: visible; }
-.rotulo rect { fill: var(--crema); animation: pon 1ms backwards; animation-delay: calc(.35s + var(--i) * 6ms); }
+.rotulo rect { width: 1.04px; height: 1.04px; fill: var(--crema); animation: pon 1ms backwards; animation-delay: calc(.35s + var(--i) * 6ms); }
 .rotulo .sombra { fill: var(--rojo-oscuro); animation: pon 1ms backwards 1.25s; }
 @keyframes pon { from { visibility: hidden; } }
 .datos { position: relative; width: 100%; max-width: 78rem; margin-top: clamp(.75rem, 2.4svh, 1.5rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.25; }

@@ -4,6 +4,7 @@ Web de la LAN party del GUL UC3M. Astro estático, CSS normal, un script. Sin Re
 
 - **`DESIGN.md` manda.** Léelo antes de tocar cualquier cosa visual. Si el código lo contradice, manda el documento. Una decisión nueva o un «esto no» de Héctor se apunta allí, con fecha.
 - **Datos** en `src/datos.json`. Lo que no está confirmado va en `null` y la web dice «por confirmar». No se inventan horarios, premios, plazas, asociaciones ni participantes.
+- **Buscadores e IA** leen `src/seo.ts` (metadatos, evento, `llms.txt`), que sale de `datos.json`. Antes de publicar, rellena `web` con la dirección final. Si cambian la portada, la fecha o el aula, rehaz `public/og.jpg` con `arte/web/og.mjs`.
 - **Astro** cambia entre versiones: consulta la documentación de la instalada antes de usar una API de memoria.
 - **Código mínimo.** Primero HTML y CSS; JS solo si no llega. Sin abstracciones para un solo uso ni dependencias para lo que son diez líneas.
 - **Privacidad.** De un participante solo se publica su usuario; el nombre, si lo autoriza. Los logos de asociaciones los pone el equipo en `public/`: no hay subida de archivos.

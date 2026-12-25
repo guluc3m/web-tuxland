@@ -1,6 +1,10 @@
 {
+  "web": null,
   "fecha": "16 de marzo",
+  "fechaISO": "2027-03-16",
   "aula": "7.0.J06",
+  "campus": "campus de Leganés",
+  "direccion": { "calle": "Avenida de la Universidad, 30", "cp": "28911", "ciudad": "Leganés", "provincia": "Madrid" },
   "inscripcion": null,
   "juegos": [
     { "id": "cs2", "nombre": "Counter Strike 2", "horario": null, "fondo": "#04262a", "alt": "Tux con cascos disparando con un teclado" },

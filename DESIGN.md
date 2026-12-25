@@ -53,7 +53,7 @@ Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tr
 - **Tramado** (`tramado.js`): es la transición de toda la página y sigue al scroll con un poco de inercia. Matriz ordenada 8×8 limpia, sin ruido; celda de 4 px (3 en móvil). Solo usa tres tonos del fondo de su sección (`TONOS`): **nunca blanco**.
 - **Juegos:** la escena se queda clavada y se deshace en la siguiente; el Tux se mueve más que su sitio, y eso da profundidad. En móvil, Tux y texto suben juntos.
 - **Títulos:** suben con el scroll como texto normal. Sin destaparse, sin aparecer.
-- **Cursor:** círculo tramado de 80 px de radio, fijo en cualquier pantalla.
+- **Ratón:** la escena no reacciona al pasar por encima. Se probó un círculo tramado y Héctor lo quitó.
 - **Rendimiento:** el lienzo lee una sola imagen por píxel; las variables de CSS van en la sección visible, nunca en `:root`.
 - **Tuxes:** tres fotogramas como mucho, a saltos y en péndulo: extremo, medio, otro extremo, medio. Cada uno a su ritmo. Se mueven poco: una sola articulación y unos grados, como en la portada; cuerpo, cara y pies quietos. La pincelada sí cambia de un fotograma a otro, como si se repintara el cuadro.
 - **Hover** solo donde hay ratón; nada depende de él.

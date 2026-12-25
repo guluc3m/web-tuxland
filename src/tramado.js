@@ -1,12 +1,11 @@
-// Un solo lienzo detrás de la página. Cada escena es un color con un Tux y el sitio donde está. Al bajar, la siguiente corrompe a la anterior en bloques:
-// unos sueltos al principio, racimos que crecen a distinta altura y, cada vez más deprisa, todo. No hay banda ni borde recto, y un bloque cambiado no vuelve atrás.
+// Un solo lienzo detrás de la página. Cada escena es un color con un Tux y el sitio donde está. Al bajar, la siguiente sube comiéndose a la anterior en bloques.
+// La franja no mide siempre lo mismo: nace estrecha y se abre, porque su borde de arriba corre más que el de abajo. Un bloque cambiado no vuelve atrás.
 const FRAG = `#version 300 es
 precision highp float;
-uniform sampler2D A, B, LA, LB, P; uniform vec4 rA, rB, sA, sB; uniform vec3 fA, fB; uniform mat3 tA, tB; uniform vec2 res; uniform float cel, avance, entra, fot, lleno, seg, semilla;
+uniform sampler2D A, B, LA, LB, P; uniform vec4 rA, rB, sA, sB; uniform vec3 fA, fB; uniform mat3 tA, tB; uniform vec2 res; uniform float cel, arriba, abajo, entra, fot, lleno, seg;
 out vec4 o;
 float bayer(vec2 c){ int x=int(mod(c.x,8.)), y=int(mod(c.y,8.)), v=0; for(int i=0;i<3;i++){ int a=(x>>i)&1, b=(y>>i)&1; v |= ((a^b)<<(5-2*i)) | (b<<(4-2*i)); } return (float(v)+.5)/64.; }
 float azar(vec2 p){ p = fract(p*vec2(.1031,.1030)); p += dot(p, p.yx+33.33); return fract((p.x+p.y)*p.x*7.); }
-float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f *= f*(3.-2.*f); return mix(mix(azar(i),azar(i+vec2(1,0)),f.x), mix(azar(i+vec2(0,1)),azar(i+1.),f.x), f.y); }
 // borde de las manchas: cada píxel grande se forma por pasos según lo que le falta (d): puntos de Bayer, cuartos medianos y el bloque entero
 bool paso(float k, vec2 c, float th){
   float d = azar(floor(c/4.))*.98+.01-k; if(d<=0.) return true; if(k<=0.) return false;
@@ -30,10 +29,8 @@ vec3 sitio(sampler2D s, vec4 r, vec3 f, mat3 T, vec2 q, vec2 c, float th){
 }
 void main(){
   vec2 p = vec2(gl_FragCoord.x, res.y-gl_FragCoord.y), c = floor(p/cel), q = (c+.5)*cel, C = floor(c/4.); float th = bayer(c), y = (C.y+.5)*4.*cel/res.y, z = azar(C);
-  // cuánto resiste cada bloque: lo que le falta desde abajo, el racimo en que está y su propia suerte
-  vec2 S = C+semilla; float racimo = .65*ruido(S/11.)+.35*ruido(S/4.+30.);
-  float aguante = lleno>.5 ? (1.-y)+.14*racimo+.2*z+.95*racimo*smoothstep(.35,.7,1.-y) : .45*(1.-y)+.75*racimo+.22*z;
-  bool es = aguante<avance || entra*1.35-y<.35*z;
+  // bloques enteros con el reparto del cartel: cada uno a su suerte, sueltos arriba de la franja y macizo abajo
+  bool es = pow(clamp((arriba-1.+y)/(arriba-abajo),0.,1.),1.5)>z*.98+.01 || entra*1.35-y<.35*z;
   vec4 x; vec3 s = vec3(0);
   if(es){ x = lee(B,rB,fot,0.,p); if(x.a<.99) s = sitio(LB,sB,fB,tB,q,c,th); } else { x = lee(A,rA,fot,lleno,p); if(x.a<.99) s = sitio(LA,sA,fA,tA,q,c,th); }
   s += (textureLod(P, p/512., 0.).r-.5)*(.11+.22*max(s.r,s.g)); // papel: solo en los fondos
@@ -48,7 +45,7 @@ if (gl) {
   const pr = gl.createProgram();
   sh(gl.VERTEX_SHADER, "#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID<<1&2, gl_VertexID&2)*2.-1., 0, 1); }");
   sh(gl.FRAGMENT_SHADER, FRAG); gl.linkProgram(pr); gl.useProgram(pr);
-  const u = Object.fromEntries("A B LA LB P rA rB sA sB fA fB tA tB res cel avance entra fot lleno seg semilla".split(" ").map((n) => [n, gl.getUniformLocation(pr, n)]));
+  const u = Object.fromEntries("A B LA LB P rA rB sA sB fA fB tA tB res cel arriba abajo entra fot lleno seg".split(" ").map((n) => [n, gl.getUniformLocation(pr, n)]));
   ["A", "B", "LA", "LB", "P"].forEach((n, i) => gl.uniform1i(u[n], i)); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   const pide = () => { pedido ||= requestAnimationFrame(pinta); };
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -70,6 +67,7 @@ if (gl) {
     const alto = lee(); for (let i = 0; i < n * n; i++) { const j = i % n && i >= n ? i - n - 1 : i; o[i] = Math.max(0, Math.min(255, 128 + (alto(i) - alto(j)) * .75 + (mancha(i) - 128) * .3)); }
     gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, n, n, 0, gl.RED, gl.UNSIGNED_BYTE, o); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); for (const e of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, e, gl.MIRRORED_REPEAT);
+    gl.activeTexture(gl.TEXTURE0); // que las demás no pisen esta
   };
   papel();
   const vacia = textura(), pista = $(".pista"), fondo = $("img.fondo");
@@ -91,14 +89,14 @@ if (gl) {
       s.el.classList.toggle("cerca", s.y - y < h * 2.5 && x < 1);
       if (e > 0 && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
     });
-    // avance: sube despacio y se acelera. En la portada parte de --borde, la altura desde la que todo es rojo
-    let a = pintura, b = rojo, avance = 1.34 - borde + (borde + .8) * tope(y / Math.max(1, largo - h)) ** 1.5;
-    if (i >= 0) { a = secciones[i - 1] ?? rojo; b = secciones[i]; avance = 1.43 * llega[i] ** 1.6; }
+    // bordes de la franja, en altura desde abajo. En la portada parte de --borde, donde empieza el rótulo
+    const enPortada = i < 0, t = enPortada ? tope(y / Math.max(1, largo - h)) : llega[i], a = enPortada ? pintura : secciones[i - 1] ?? rojo, b = enPortada ? rojo : secciones[i];
+    const b0 = enPortada ? 1 - borde : 0, a0 = enPortada ? b0 + .24 : 0, abajo = b0 + (1 - b0) * t ** 2.6, arriba = a0 + (2.1 - a0) * t ** 1.15 + .001;
     const entra = i >= 0 || (quieto.matches && t0 < Infinity) ? 1 : tope((ahora - t0) / 1100);
     [[a, "A", 0], [b, "B", 1]].forEach(([s, l, n]) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, s.x); gl.activeTexture(gl.TEXTURE2 + n); gl.bindTexture(gl.TEXTURE_2D, s.l); gl.uniform4fv(u["r" + l], caja(s.img)); gl.uniform4fv(u["s" + l], caja(s.lugar)); gl.uniform3fv(u["f" + l], s.f); gl.uniformMatrix3fv(u["t" + l], false, s.T); });
     // vaivén de péndulo: se para en los extremos y siempre pasa por el dibujo del medio (0)
     const v = quieto.matches ? 0 : Math.sin(ahora / 190);
-    for (const [k, n] of Object.entries({ cel: Math.round((w < 700 ? 2 : 3) * dpr), avance, entra, lleno: +(a === pintura), semilla: i * 17 + 17, seg: quieto.matches ? 0 : ahora / 1000 % 3600, fot: v > .5 ? 1 : v < -.5 ? 2 : 0 })) gl.uniform1f(u[k], n);
+    for (const [k, n] of Object.entries({ cel: Math.round((w < 700 ? 2 : 3) * dpr), arriba, abajo, entra, lleno: +enPortada, seg: quieto.matches ? 0 : ahora / 1000 % 3600, fot: v > .5 ? 1 : v < -.5 ? 2 : 0 })) gl.uniform1f(u[k], n);
     gl.uniform2f(u.res, W, H); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if ((entra < 1 && t0 < Infinity) || y !== scrollY) pide();
   }

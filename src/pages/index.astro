@@ -16,7 +16,7 @@ const calidad = import.meta.env.DEV ? 70 : 38;
 const fmt = { formats: [import.meta.env.DEV ? "webp" : "avif"], fallbackFormat: "webp" } as const; // en desarrollo, WebP: el AVIF se comprime en cada visita
 const pc = (v: number) => `${v * 100}%`;
 const abs = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).href : ruta);
-const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titulo, description: descripcion, url: abs("/"), image: abs("/og.jpg"), "image:width": "1200", "image:height": "630", "image:alt": "Cuatro Tuxes al óleo con mandos y un teclado sobre el rótulo TUXLAND" };
+const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titulo, description: descripcion, url: abs(""), image: abs("og.jpg"), "image:width": "1200", "image:height": "630", "image:alt": "Cuatro Tuxes al óleo con mandos y un teclado sobre el rótulo TUXLAND" };
 ---
 <!doctype html>
 <html lang="es">
@@ -25,10 +25,10 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#04262a" />
     <link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="favicon.svg" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    {Astro.site && <link rel="canonical" href={abs("/")} />}
+    {Astro.site && <link rel="canonical" href={abs("")} />}
     {Object.entries(og).map(([k, v]) => <meta property={`og:${k}`} content={v} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(evento(abs))} />

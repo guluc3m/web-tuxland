@@ -16,14 +16,14 @@ export const evento = (abs: (ruta: string) => string) => ({
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   isAccessibleForFree: true,
   inLanguage: "es",
-  image: abs("/og.jpg"),
-  url: abs("/"),
+  image: abs("og.jpg"),
+  url: abs(""),
   location: {
     "@type": "Place",
     name: `Universidad Carlos III de Madrid, ${datos.campus}, aula ${datos.aula}`,
     address: { "@type": "PostalAddress", streetAddress: datos.direccion.calle, postalCode: datos.direccion.cp, addressLocality: datos.direccion.ciudad, addressRegion: datos.direccion.provincia, addressCountry: "ES" },
   },
   organizer: { "@type": "Organization", name: "GUL UC3M", alternateName: "Grupo de Usuarios de Linux de la UC3M", url: "https://gul.uc3m.es", sameAs: ["https://www.instagram.com/guluc3m/", "https://twitter.com/guluc3m", "https://github.com/guluc3m"] },
-  offers: { "@type": "Offer", price: 0, priceCurrency: "EUR", url: datos.inscripcion ?? abs("/#apuntate") },
+  offers: { "@type": "Offer", price: 0, priceCurrency: "EUR", url: datos.inscripcion ?? abs("#apuntate") },
   about: datos.juegos.map((j) => ({ "@type": "VideoGame", name: j.nombre })),
 });

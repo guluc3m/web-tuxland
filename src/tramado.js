@@ -2,7 +2,7 @@
 // La franja no mide siempre lo mismo: nace estrecha y se abre, porque su borde de arriba corre más que el de abajo. Un bloque cambiado no vuelve atrás.
 const FRAG = `#version 300 es
 precision highp float;
-uniform sampler2D A, B, LA, LB, P; uniform vec4 rA, rB, sA, sB; uniform vec3 fA, fB; uniform mat3 tA, tB; uniform vec2 res; uniform float cel, arriba, abajo, entra, fot, lleno, seg;
+uniform sampler2D A, B, LA, LB; uniform vec4 rA, rB, sA, sB; uniform vec3 fA, fB; uniform mat3 tA, tB; uniform vec2 res; uniform float cel, arriba, abajo, entra, fot, lleno, seg;
 out vec4 o;
 float bayer(vec2 c){ int x=int(mod(c.x,8.)), y=int(mod(c.y,8.)), v=0; for(int i=0;i<3;i++){ int a=(x>>i)&1, b=(y>>i)&1; v |= ((a^b)<<(5-2*i)) | (b<<(4-2*i)); } return (float(v)+.5)/64.; }
 float azar(vec2 p){ p = fract(p*vec2(.1031,.1030)); p += dot(p, p.yx+33.33); return fract((p.x+p.y)*p.x*7.); }
@@ -33,7 +33,9 @@ void main(){
   bool es = pow(clamp((arriba-1.+y)/(arriba-abajo),0.,1.),1.5)>z*.98+.01 || entra*1.35-y<.35*z;
   vec4 x; vec3 s = vec3(0);
   if(es){ x = lee(B,rB,fot,0.,p); if(x.a<.99) s = sitio(LB,sB,fB,tB,q,c,th); } else { x = lee(A,rA,fot,lleno,p); if(x.a<.99) s = sitio(LA,sA,fA,tA,q,c,th); }
-  s += (textureLod(P, p/512., 0.).r-.5)*(.11+.22*max(s.r,s.g)); // papel: solo en los fondos
+  // papel granulado, como en las pegatinas del GUL: puntitos sueltos y alguna mota. Solo en los fondos, no en los Tuxes
+  vec2 g = floor(p/max(1.,floor(cel/2.))); float luz = max(s.r,max(s.g,s.b)), mota = azar(floor(p/cel*1.5)+311.);
+  s += (azar(g+17.)+azar(g.yx+53.)-1.)*(.075+.07*luz) + (mota>.9985 ? .06+.12*luz : mota<.002 ? -.04-.2*luz : 0.);
   o = vec4(mix(s,x.rgb,x.a), 1);
 }`;
 // sombra, medio y luz de cada fondo: el tramado nunca sale de su color
@@ -45,8 +47,8 @@ if (gl) {
   const pr = gl.createProgram();
   sh(gl.VERTEX_SHADER, "#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID<<1&2, gl_VertexID&2)*2.-1., 0, 1); }");
   sh(gl.FRAGMENT_SHADER, FRAG); gl.linkProgram(pr); gl.useProgram(pr);
-  const u = Object.fromEntries("A B LA LB P rA rB sA sB fA fB tA tB res cel arriba abajo entra fot lleno seg".split(" ").map((n) => [n, gl.getUniformLocation(pr, n)]));
-  ["A", "B", "LA", "LB", "P"].forEach((n, i) => gl.uniform1i(u[n], i)); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  const u = Object.fromEntries("A B LA LB rA rB sA sB fA fB tA tB res cel arriba abajo entra fot lleno seg".split(" ").map((n) => [n, gl.getUniformLocation(pr, n)]));
+  ["A", "B", "LA", "LB"].forEach((n, i) => gl.uniform1i(u[n], i)); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   const pide = () => { pedido ||= requestAnimationFrame(pinta); };
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const textura = (img) => {      // vacía hasta que carga la imagen
@@ -56,20 +58,6 @@ if (gl) {
     return x;
   };
   const mide = () => { for (const s of secciones) { s.y = s.el.offsetTop; s.h = s.el.offsetHeight; } largo = pista.offsetHeight; borde = +getComputedStyle(pista).getPropertyValue("--borde"); pide(); };
-  // hoja de papel: relieve de grano y fibras con luz rasante, más unos manchones suaves. Se repite en espejo, sin costuras
-  const papel = () => {
-    const n = 512, x = new OffscreenCanvas(n, n).getContext("2d"), al = Math.random, o = new Uint8Array(n * n);
-    const capa = (paso, a) => { const k = Math.ceil(n / paso), m = new OffscreenCanvas(k, k), y = m.getContext("2d"), d = y.createImageData(k, k); for (let i = 0; i < k * k; i++) { d.data.fill(al() * 255, i * 4, i * 4 + 3); d.data[i * 4 + 3] = 255; } y.putImageData(d, 0, 0); x.globalAlpha = a; x.drawImage(m, 0, 0, n, n); };
-    const lee = () => { const d = x.getImageData(0, 0, n, n).data; return (i) => d[i * 4]; };
-    capa(70, 1); capa(24, .4); const mancha = lee();
-    x.globalAlpha = 1; x.fillStyle = "#808080"; x.fillRect(0, 0, n, n); capa(1.5, .45); capa(3.5, .5); x.lineWidth = 1.1;
-    for (let i = 0; i < 1500; i++) { const a = al() * n, b = al() * n, g = al() * 6.3, l = 6 + al() * 22, t = al() * 14 - 7; x.globalAlpha = .25 + al() * .35; x.strokeStyle = al() < .6 ? "#fff" : "#000"; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(a + Math.cos(g) * l / 2 - Math.sin(g) * t, b + Math.sin(g) * l / 2 + Math.cos(g) * t, a + Math.cos(g) * l, b + Math.sin(g) * l); x.stroke(); }
-    const alto = lee(); for (let i = 0; i < n * n; i++) { const j = i % n && i >= n ? i - n - 1 : i; o[i] = Math.max(0, Math.min(255, 128 + (alto(i) - alto(j)) * .75 + (mancha(i) - 128) * .3)); }
-    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, n, n, 0, gl.RED, gl.UNSIGNED_BYTE, o); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); for (const e of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, e, gl.MIRRORED_REPEAT);
-    gl.activeTexture(gl.TEXTURE0); // que las demás no pisen esta
-  };
-  papel();
   const vacia = textura(), pista = $(".pista"), fondo = $("img.fondo");
   // t0: la entrada empieza cuando llega el cuadro. y persigue al scroll con inercia
   let y = scrollY, antes = 0, t0 = Infinity, pedido = 0, dpr = 1, enJuegos = false, largo = 0, borde = 0;

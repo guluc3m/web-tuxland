@@ -50,7 +50,8 @@ Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tr
 
 ## Movimiento
 
-- **Tramado** (`tramado.js`): es la transición de toda la página: cada escena se deshace en la siguiente en el sitio, siguiendo al scroll con un poco de inercia. Tres tamaños de píxel: grandes (12 px) con el reparto del cartel, cada uno al azar y más densos hacia abajo; medianos (6 px) y pequeños (3 px, en matriz de Bayer) dentro de los grandes que están a punto de encenderse. En móvil, 8, 4 y 2 px. Más grandes no: Héctor los probó a 16 px y no le gustaron.
+- **Tramado** (`tramado.js`): es la transición de toda la página: la escena nueva sube comiéndose a la anterior, siguiendo al scroll con un poco de inercia. Solo bloques enteros de 12 px (8 en móvil), cada uno al azar y más densos hacia abajo, como en el cartel. **La franja no tiene altura fija:** nace estrecha y se abre, porque su borde de arriba corre más que el de abajo, hasta ocupar casi toda la pantalla y cerrarse. Un bloque cambiado no vuelve atrás. Más grandes no: Héctor los probó a 16 px y no le gustaron.
+- **Papel granulado:** los fondos llevan el grano de puntitos de las pegatinas del GUL y alguna mota suelta. Sin arrugas, fibras ni relieve. Los Tuxes no lo llevan.
 - **Manchas:** pequeñas y discretas. Dentro, tres tonos del fondo de su sección (`TONOS`) en matriz de Bayer, **nunca blanco**.
 - **Juegos:** la escena se queda clavada y se deshace en la siguiente; el Tux se mueve más que su sitio, y eso da profundidad. En móvil, Tux y texto suben juntos.
 - **Títulos:** suben con el scroll como texto normal. Sin destaparse, sin aparecer.
@@ -84,7 +85,7 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: horarios y equipos en subpáginas o tarjetas que se abren, por decidir. No se sigue al pie de la letra el boceto de z4na14.
 - 2026-12-25: elegido el tramado Grabado, sin blanco. Descartados Píxel y Semitono.
 - 2026-12-25: Héctor ve una crítica que proponía el sitio a sangre y la descarta: las manchas pequeñas se quedan, que no parezca una presentación. Lo que no le convence es la frontera del tramado.
-- 2026-12-25: probado y rechazado el «canto roto» (la sección nueva sube con el borde en píxeles y tapa a la anterior, solo con bloques enteros). Se vuelve al tramado en el sitio con tres tamaños.
+- 2026-12-25: franja que se abre al subir, solo con bloques grandes. Probados y rechazados: el «canto roto» (la sección tapa a la otra), la franja de altura fija y la corrupción en racimos («manchurrones»). Grano de papel en los fondos; rechazado el papel con relieve y fibras.
 - 2026-12-25: en cada mancha, lo que identifica el juego va donde el Tux no tapa. En Counter Strike, el Tux a la izquierda; arco, cajas y la «A» enteros.
 - 2026-12-25: inscripción con un Tux en el podio levantando un trofeo a dos manos; el trofeo sube y baja, sin girar.
 - 2026-12-25: Tuxes de los juegos más pequeños, con su sitio detrás. Rechazado el título que se destapaba.

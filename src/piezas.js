@@ -1,0 +1,73 @@
+// Una pieza viva por juego, dibujada en la misma rejilla que el tramado (medio bloque por celda). Solo se mueve la que se ve
+const CREMA = "#f4efe5", ROJO = "#e62d1f", DOS = Math.PI * 2, quieto = matchMedia("(prefers-reduced-motion: reduce)");
+const CIFRAS = { 2: "111001111100111", 3: "111001111001111", "-": "000000111000000" };
+// circuito propio: una vuelta cerrada, guardada en 240 pasos
+const pista = Array.from({ length: 240 }, (_, i) => { const a = i / 240 * DOS; return [40 + 33 * Math.cos(a) + 4 * Math.cos(3 * a + 1), 14 + 9 * Math.sin(a) + 3.2 * Math.sin(2 * a + .6)]; });
+const rafaga = Array.from({ length: 30 }, (_, i) => [39 + (i < 8 ? Math.sin(i * 1.7) * .8 : Math.sin((i - 8) * .42) * 17), 21 - Math.min(i, 9) * 1.75 - Math.sin(i * 2.3) * (i > 8 ? 1.6 : 0)]);
+const aros = [[14, 16], [40, 13], [66, 16]], golpes = [-9, -9, -9]; let seguidos = 0, dado = -1;
+const TURNOS = [["Tux usa sudo.", 1, .38], ["Es muy eficaz.", 1, .38], ["El rival contraataca.", .55, .38], ["Tux usa sudo.", .55, 0], ["Tux gana el combate.", .55, 0]];
+const aro = (p, x, y, r, c) => { for (let a = 0; a < DOS; a += .5 / r) p(x + r * Math.cos(a), y + r * Math.sin(a), c); };
+const PIEZAS = {
+  // la ráfaga: 30 balas que suben y se abren; el cargador se vacía debajo
+  cs2(p, t, luz, medio) {
+    const n = Math.min(30, Math.floor(t % 5.2 * 9));
+    for (let i = 0; i < 30; i++) p(10 + i * 2, 27, i < 30 - n ? CREMA : medio, 1, 3);
+    for (let i = 0; i < n; i++) p(rafaga[i][0], rafaga[i][1], i > n - 3 && n < 30 ? CREMA : luz, 2, 2);
+  },
+  // ocho coches en un circuito; el rojo es el de Tux
+  mariokart(p, t, luz, medio) {
+    for (const [x, y] of pista) p(x - 1, y - 1, medio, 4, 3);
+    for (let i = 0; i < 4; i++) p(pista[0][0] - 1 + i, pista[0][1] + i % 2, CREMA);
+    for (let i = 7; i >= 0; i--) { const [x, y] = pista[Math.floor(t * (38 + 2.2 * Math.sin(i * 2.1 + t * .3)) + 200 - i * 9) % 240]; p(x, y, i === 2 ? ROJO : luz, i === 2 ? 3 : 2, 2); }
+  },
+  // tres círculos: hay que pulsarlos cuando se cierra el aro
+  osu(p, t, luz) {
+    const v = t % 3.6;
+    aros.forEach(([x, y], i) => {
+      const d = v - .9 - i * .7, g = t - golpes[i];
+      if (g < .45) { aro(p, x, y, 8 + g * 14, CREMA); for (let r = 1; r < 8; r += 1) aro(p, x, y, r, CREMA); return; }
+      if (d < -.9 || d > .35) return;
+      aro(p, x, y, 8, CREMA); aro(p, x, y, 7, CREMA); p(x - 1, y - 1, luz, 3, 3); if (d < 0) aro(p, x, y, 8 - d * 9, luz);
+    });
+  },
+  // dos barras de vida; el texto va debajo
+  pokemon(p, t, luz, medio, texto) {
+    const v = t % 10 / 2, [frase, a, b] = TURNOS[Math.floor(v)], [, a0, b0] = TURNOS[Math.max(0, Math.floor(v) - 1)] , k = Math.min(1, v % 1 * 3);
+    const barra = (x, y, n0, n1) => { p(x, y, medio, 40, 4); p(x, y, CREMA, Math.round(40 * (n0 + (n1 - n0) * k)), 4); };
+    barra(40, 1, v < 1 ? 1 : b0, b); barra(0, 10, a0, a);
+    texto(frase.slice(0, Math.ceil(v % 1 * 40)));
+  },
+  // el balón entra en la portería y sube el marcador
+  rocketleague(p, t, luz, medio) {
+    const v = t % 4, k = Math.min(1, v / 1.7), gol = k === 1;
+    for (let y = 9; y < 26; y += 2) for (let x = 67; x < 79; x += 2) p(x, y, gol && v < 2.3 ? CREMA : medio);
+    p(65, 7, CREMA, 1, 20); p(65, 7, CREMA, 15, 1); p(0, 27, luz, 80, 1);
+    const en = (q) => [2 + q * 68, 24 - Math.sin(q * 2.6) * 21];
+    for (let q = 0; q < k; q += .045) p(...en(q), luz); const [x, y] = en(k); p(x - 1, y - 1, CREMA, 3, 3);
+    [gol ? 3 : 2, "-", 2].forEach((c, n) => [...CIFRAS[c]].forEach((b, i) => +b && p(27 + n * 5 + i % 3, 19 + Math.floor(i / 3), CREMA)));
+  },
+  // el cuadro del torneo se rellena ronda a ronda
+  cuadro(p, t, luz, medio) {
+    const paso = Math.floor(t % 6 / .9), gana = [[1, 2, 5, 6], [1, 2], [1]];
+    for (let r = 0; r < 4; r++) for (let i = 0, n = 8 >> r; i < n; i++) {
+      const y = (i + .5) * (32 >> 3 - r) - 1, x = r * 11, dentro = r === 0 || paso >= r, vivo = r === 0 ? paso < 1 || gana[0].includes(i) : dentro;
+      p(x, y, vivo ? (r === 3 ? CREMA : luz) : medio, r === 3 ? 12 : 8, r === 3 ? 2 : 1); if (r < 3 && i % 2 === 0) p(x + 8, y, medio, 1, (32 >> 3 - r) + 1);
+    }
+  },
+};
+const TONOS = { "#04262a": ["#3f9f9f", "#0b484e"], "#040709": ["#647a80", "#17252a"], "#e62d1f": ["#ff9d85", "#9c1a12"] };
+const lista = [...document.querySelectorAll("canvas[data-pieza]")].map((el) => {
+  const c = el.getContext("2d"), dentro = el.closest("[data-fondo]"), dice = el.parentElement.querySelector(".dice"), frase = dice?.textContent;
+  const p = (x, y, color, w = 1, h = 1) => { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  return { el, dentro, dice, frase, pinta: (t) => { c.clearRect(0, 0, el.width, el.height); PIEZAS[el.dataset.pieza](p, t, ...TONOS[dentro.dataset.fondo], (s) => { if (dice.textContent !== s) dice.textContent = s; }); } };
+});
+const t = () => performance.now() / 1000, fijo = { cs2: 4, mariokart: 3, osu: 1.4, pokemon: 1.9, rocketleague: 3, cuadro: 5 };
+const todas = () => lista.forEach((q) => q.pinta(fijo[q.el.dataset.pieza]));
+todas();
+setInterval(() => { if (document.hidden || quieto.matches) return; for (const q of lista) { const r = q.el.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < innerHeight) q.pinta(t()); } }, 66);
+const osu = lista.find((q) => q.el.dataset.pieza === "osu");
+osu?.el.addEventListener("pointerdown", (e) => {
+  const x = e.offsetX / osu.el.clientWidth * 80, y = e.offsetY / osu.el.clientHeight * 30, i = aros.findIndex(([a, b]) => Math.hypot(a - x, b - y) < 10); if (i < 0) return;
+  const d = t() % 3.6 - .9 - i * .7, bien = Math.abs(d) < .3; if (bien) golpes[i] = t(); seguidos = bien ? seguidos + 1 : 0;
+  osu.dice.textContent = bien ? `${seguidos} seguid${seguidos === 1 ? "o" : "os"}` : d < 0 ? "Muy pronto" : "Muy tarde";
+});

@@ -80,3 +80,4 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: reglas de trabajo adaptadas de HackUC3M. Se trae el método, no su estética.
 - 2026-12-25: rechazadas las primeras animaciones de los juegos, por moverse demasiado, y sus objetos, por no parecer óleo. Todo lo que acompaña a un Tux se pinta como él. Héctor aprueba el boceto animado en la página antes del render final.
 - 2026-12-25: Counter Strike, sentado como el Tux clásico y apuntando con el teclado. Pokémon, brazo de largo natural y dos criaturas propias, con su propia bola: nada de personajes ni objetos de Nintendo.
+- 2026-12-25: Pokémon, Tux solo y con la bola roja y crema (`arte/mandos/bola`) en lugar de la cápsula: lo decide Héctor.

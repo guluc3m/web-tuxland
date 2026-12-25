@@ -50,6 +50,7 @@ h1, h2, p { text-wrap: balance; }
 .tux { position: relative; }
 /* Counter Strike: el Tux a la izquierda de su sitio, para que quepan el arco y las cajas (DX en su escena) */
 #cs2 .lugar { left: -16.9%; } #cs2 .marco { left: -14%; }
+.fin .lugar { top: -6.5%; } /* la mancha sigue bajo los pies: se ve el podio */
 .lugar, .gl .tux { visibility: hidden; }
 /* con lienzo, cada juego se queda clavado y se deshace en el siguiente: el Tux corre más que su sitio */
 .gl .juego > div { position: fixed; inset: 0; pointer-events: none; }

@@ -87,7 +87,7 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: Héctor ve una crítica que proponía el sitio a sangre y la descarta: las manchas pequeñas se quedan, que no parezca una presentación. Lo que no le convence es la frontera del tramado.
 - 2026-12-25: franja que se abre al subir, solo con bloques grandes. Probados y rechazados: el «canto roto» (la sección tapa a la otra), la franja de altura fija y la corrupción en racimos («manchurrones»). Grano de papel en los fondos; rechazado el papel con relieve y fibras.
 - 2026-12-25: entrada de la portada (idea de wild-hunt-footer): aparece el cuadro, el rótulo se define bloque a bloque y cada Tux sale de arriba abajo por bloques. Una vez, segundo y medio.
-- 2026-12-25: logotipo en marcha (`arte/logo/`): LAN en mayúsculas y caligrafía a mano; TUX y D siguen en píxeles; la L es el isotipo. Falta que Héctor elija.
+- 2026-12-25: **el logo no cambia**: TUXLAND sigue como está, en letra de píxeles con su sombra. Héctor descartó todas las propuestas (LAN en caligrafía o gótica, a otro tamaño o color, en caja, y con trazo o rúbrica de pluma). No volver a proponerlo.
 - 2026-12-25: en cada mancha, lo que identifica el juego va donde el Tux no tapa. En Counter Strike, el Tux a la izquierda; arco, cajas y la «A» enteros.
 - 2026-12-25: inscripción con un Tux en el podio levantando un trofeo a dos manos; el trofeo sube y baja, sin girar.
 - 2026-12-25: Tuxes de los juegos más pequeños, con su sitio detrás. Rechazado el título que se destapaba.
@@ -95,3 +95,4 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: rechazadas las primeras animaciones de los juegos, por moverse demasiado, y sus objetos, por no parecer óleo. Todo lo que acompaña a un Tux se pinta como él. Héctor aprueba el boceto animado en la página antes del render final.
 - 2026-12-25: Counter Strike, sentado como el Tux clásico y apuntando con el teclado. Pokémon, brazo de largo natural y sin criaturas.
 - 2026-12-25: Pokémon, Tux solo y con la bola roja y crema (`arte/mandos/bola`) en lugar de la cápsula: lo decide Héctor.
+- 2026-12-25: el fondo del trofeo se queda como está, con su público, focos y confeti. Héctor vio un boceto con pocos pingüinos grandes y lanzas de cable, y prefiere el de antes.

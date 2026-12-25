@@ -50,10 +50,10 @@ Esquinas rectas, sin sombras ni marcos. Lo pixelado es el rótulo, el tramado y 
 
 ## Movimiento
 
-- **Tramado** (`tramado.js`): es la transición de toda la página: la escena nueva sube comiéndose a la anterior, siguiendo al scroll con un poco de inercia. Solo bloques enteros de 12 px (8 en móvil), cada uno al azar y más densos hacia abajo, como en el cartel. **La franja no tiene altura fija:** nace estrecha y se abre, porque su borde de arriba corre más que el de abajo, hasta ocupar casi toda la pantalla y cerrarse. En el móvil se abre bastante menos, un tercio de la pantalla (Héctor, 2026-12-25). Un bloque cambiado no vuelve atrás. En la portada, en reposo, va como en el cartel: empieza a los pies de los pingüinos de atrás, que se ven enteros, y acaba justo bajo el borde del rótulo. Más grandes no: Héctor los probó a 16 px y no le gustaron.
+- **Tramado** (`tramado.js`): es la transición de toda la página: la escena nueva sube comiéndose a la anterior, siguiendo al scroll (con ratón, con un poco de inercia; con el dedo, sin ella). Solo bloques enteros de 12 px (8 en móvil), cada uno al azar y más densos hacia abajo, como en el cartel. **La franja no tiene altura fija:** nace estrecha y se abre, porque su borde de arriba corre más que el de abajo, hasta ocupar casi toda la pantalla y cerrarse. En el móvil se abre bastante menos, un tercio de la pantalla (Héctor, 2026-12-25). Un bloque cambiado no vuelve atrás. En la portada, en reposo, va como en el cartel: empieza a los pies de los pingüinos de atrás, que se ven enteros, y acaba justo bajo el borde del rótulo. Más grandes no: Héctor los probó a 16 px y no le gustaron.
 - **Papel granulado:** los fondos llevan un grano de puntitos sueltos, como el de las pegatinas del GUL, **muy leve**: solo para que el color no sea del todo liso. Sin arrugas, fibras ni relieve. Los Tuxes no lo llevan.
 - **Manchas:** pequeñas y discretas. Dentro, tres tonos del fondo de su sección (`TONOS`) en matriz de Bayer, **nunca blanco**.
-- **Juegos:** la escena se queda clavada y se deshace en la siguiente; el Tux se mueve más que su sitio, y eso da profundidad. En móvil, Tux y texto suben juntos.
+- **Juegos:** con ratón, la escena se queda clavada y se deshace en la siguiente; el Tux se mueve más que su sitio, y eso da profundidad. Con el dedo no se clava nada (ver Móvil).
 - **Títulos:** suben con el scroll como texto normal. Sin destaparse, sin aparecer.
 - **Ratón:** la escena no reacciona al pasar por encima. Se probó un círculo tramado y Héctor lo quitó.
 - **Rendimiento:** el lienzo lee una sola imagen por píxel; las variables de CSS van en la sección visible, nunca en `:root`.
@@ -67,6 +67,13 @@ Esquinas rectas, sin sombras ni marcos. Lo pixelado es el rótulo, el tramado y 
 ## Móvil
 
 Es la versión principal, no un recorte de la de escritorio: los cuatro Tuxes se juntan para caber enteros. Zonas táctiles de 44 px, sin scroll horizontal, `svh` para lo que ocupa la pantalla.
+
+**Scroll con el dedo** (2026-12-25; a Héctor no le parecía natural). Vale para pantallas táctiles y ventanas en vertical:
+
+- Todo sube con la página, 1:1 y con el scroll del navegador: ni `fixed`, ni `sticky`, ni inercia propia, ni `scroll-snap`. El lienzo se mueve con la página y se recoloca en cada fotograma, para que los Tuxes no se despeguen del texto.
+- Cada sección, portada incluida, mide `110lvh`: una pasada de dedo, sin tramos muertos, y el hueco de sobra es para la franja. En la portada el rojo sube algo más deprisa que el cuadro.
+- Las piezas arrancan cuando su sección casi ha llegado (a menos de un cuarto de pantalla) y se ven enteras.
+- Ningún tamaño depende del alto de la ventana con `@media (max-height)` en vertical: la barra del navegador lo cambia a mitad de scroll. Se usa `@container`.
 
 ## Imágenes y peso
 

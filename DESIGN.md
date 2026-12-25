@@ -111,3 +111,5 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: Héctor aprueba el Tux de Showdown nuevo (`arte/web/pokemon_v2/`): tres cuartos, brazo en la cadera, patas verde azulado sin rebote rojo. La sombra sobre los ojos y la mirada perdida se quedan: le dan profundidad. Esa luz y esa mirada son solo suyas, no van al pintor común.
 - 2026-12-25: Héctor aprueba los cables de la portada (`arte/web/usb_teclado/`): el del teclado acaba en un USB, y los extremos del teclado y del mando de PS4 se balancean con el objeto. Ningún cable con la punta clavada.
 - 2026-12-25: Tux de Showdown con la cámara a 9° (`pokemon_v2/pokemon_medio.webp`), para que pise el círculo: el suelo se ve desde arriba. Lleva una sombra de contacto bajo cada pie, dibujada en su sitio (`lugares_exporta.py`).
+- 2026-12-25: Héctor aprueba el repintado de kart, coche, trofeo, DS y mandos de PS4 (`arte/web/objetos_oleo/`): óleo mate, línea blanda y rota, sin brillo de plástico ni detalle de más. Teclado, mando de Wii y NES se quedan como están.
+- 2026-12-25: junto al cargador de Counter-Strike, una bala pequeña a 45°, apuntando arriba a la derecha.

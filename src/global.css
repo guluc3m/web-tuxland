@@ -144,3 +144,8 @@ html:not(.gl) .tira-juegos { display: none; }
 @media (min-aspect-ratio: 1) { #mariokart .marco, #pokemon .marco { left: -2vw; } }
 @media (max-height: 30rem) and (min-aspect-ratio: 1) { .torneos canvas { display: none; } }
 @media (max-aspect-ratio: 1) and (max-height: 44rem) { .texto { gap: .8rem; } .juego > div { gap: 1.25rem; } .marco { height: min(31svh, 58vw); margin-top: 4svh; } .juego dl { font-size: 1rem; } }
+
+@media (min-aspect-ratio: 1) { #cs2 .marco { left: -22%; } }
+@media (max-aspect-ratio: 1) { .juego > div { gap: 2.9rem; padding-top: 5svh; } }
+@media (max-aspect-ratio: 1) and (max-height: 44rem) { .juego > div { gap: 2.2rem; padding-top: 3svh; } }
+@media (max-aspect-ratio: 1) { .torneos { margin-right: 2rem; } }

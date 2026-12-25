@@ -108,16 +108,17 @@ canvas[data-pieza] { display: block; image-rendering: pixelated; }
   .grupo.teclado { translate: 21% 0; }
   .grupo.mando { translate: -29% 0; }
   .datos { display: flex; flex-direction: column; text-align: center; } .cuando { font-size: 1.35em; }
-  .juego > div { grid-template-columns: 1fr; align-content: start; gap: 2.9rem; padding-top: 5svh; }
+  .juego > div { grid-template-columns: 1fr; align-content: start; gap: 0; container-type: size; }
   .juego h2 { font-size: min(19vw, 11svh); } #osu h2 { font-size: min(25vw, 14svh); } .texto { gap: 1.25rem; }
   .pieza { order: 0 !important; } .pieza canvas { width: min(320px, 82vw, 44svh); } .dice { margin-top: .5rem; } .juego dl { gap: 1.1rem; }
   .juego:nth-child(even) .texto { order: 0; }
   .fin > div:first-child { grid-template-columns: 1fr; gap: 3rem; padding-top: 14svh; } .fin h2 { font-size: 17vw; }
   .podio { order: -1; gap: 3.5rem; } .podio canvas { width: 256px; }
-  .marco { order: -1; height: min(33svh, 62vw); margin-top: 5svh; top: 0 !important; } #cs2 .marco { left: -14%; } :is(#mariokart, #pokemon) .marco { left: 0; }
+  .marco { order: -1; height: min(33svh, 62vw); margin: 10svh 0 2.9rem; top: 0 !important; } .fin .marco { margin: 5svh 0 0; } #cs2 .marco { left: -14%; } :is(#mariokart, #pokemon) .marco { left: 0; }
 }
-@media (max-aspect-ratio: 1) and (max-height: 44rem) {
-  .juego > div { gap: 2.2rem; padding-top: 2svh; } .marco { height: min(30svh, 56vw); margin-top: 4svh; } .texto { gap: .7rem; } .pieza canvas { width: 38svh; }
+/* pantalla baja. Se mira el alto de la sección (en svh) y no el de la ventana: con @media, al esconderse la barra del navegador se recolocaba todo a mitad de scroll */
+@container (max-height: 44rem) {
+  .marco { height: min(30svh, 56vw); margin: 6svh 0 2.2rem; } .texto { gap: .7rem; } .pieza canvas { width: 38svh; }
 }
 @media (prefers-reduced-motion: reduce) { .tira, .grupo, .cursor, .rotulo * { animation: none !important; } }
 /* con ratón y en apaisado, la portada y cada juego se quedan clavados. Con el dedo, todo sube con la página. La misma consulta está en tramado.js y piezas.js */

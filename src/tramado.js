@@ -1,10 +1,18 @@
 // Un solo lienzo detrás de la página. Cada escena es un color con un Tux y el sitio donde está; al bajar, una se deshace en la siguiente:
-// pintura -> tres tonos del fondo -> los tres tonos de la siguiente -> pintura. Matriz ordenada limpia, sin ruido y sin blanco.
+// pintura -> tres tonos del fondo -> los tres tonos de la siguiente -> pintura. Nunca blanco.
+// Tres tamaños de píxel: los grandes, repartidos al azar como en el cartel; medianos y pequeños (Bayer), dentro de los grandes que están a punto de encenderse.
 const FRAG = `#version 300 es
 precision highp float;
 uniform sampler2D A, B, LA, LB; uniform vec4 rA, rB, sA, sB; uniform vec3 fA, fB; uniform mat3 tA, tB; uniform vec2 res; uniform float cel, t, span, entra, fot, lleno, seg;
 out vec4 o;
 float bayer(vec2 c){ int x=int(mod(c.x,8.)), y=int(mod(c.y,8.)), v=0; for(int i=0;i<3;i++){ int a=(x>>i)&1, b=(y>>i)&1; v |= ((a^b)<<(5-2*i)) | (b<<(4-2*i)); } return (float(v)+.5)/64.; }
+float azar(vec2 p){ p = fract(p*vec2(.1031,.1030)); p += dot(p, p.yx+33.33); return fract((p.x+p.y)*p.x*7.); }
+// cada píxel grande se forma por pasos según lo que le falta (d): puntos de Bayer, cuartos medianos y el bloque entero
+bool paso(float k, vec2 c, float th){
+  float d = azar(floor(c/4.))*.98+.01-k; if(d<=0.) return true; if(k<=0.) return false;
+  if(d<.2 && azar(floor(c/2.)+71.)>d*4.) return true;
+  return th<.55*min(1.,k*8.)*clamp((.5-d)/.3,0.,1.);
+}
 vec4 lee(sampler2D s, vec4 r, float f, float ll, vec2 p){
   vec2 u = (p-r.xy)/r.zw;
   if(ll>.5) return textureLod(s, clamp(u,0.,1.), 0.);
@@ -14,28 +22,26 @@ vec4 lee(sampler2D s, vec4 r, float f, float ll, vec2 p){
 }
 vec3 tono(float v, float th, mat3 T){ v *= 2.; return v<1. ? (v>th ? T[1] : T[0]) : (v-1.>th ? T[2] : T[1]); }
 // el sitio: gris -> tres tonos, y un borde de mancha que respira y se deshace en el fondo
-vec3 sitio(sampler2D s, vec4 r, vec3 f, mat3 T, vec2 q, float th, float th2){
-  vec2 u = (q-r.xy)/r.zw;
+vec3 sitio(sampler2D s, vec4 r, vec3 f, mat3 T, vec2 q, vec2 c, float th){
+  vec2 u = (q-r.xy)/r.zw, v = ((floor(c/4.)+.5)*4.*cel-r.xy)/r.zw;
   if(r.z<1. || u.x<0. || u.x>1. || u.y<0. || u.y>1.) return f;
-  float n = max(0., log2(float(textureSize(s,0).x)*cel/r.z)), a = textureLod(s, u+.018*vec2(sin(u.y*9.+seg*1.6), sin(u.x*8.+seg*1.3)), 2.).a;
-  return a>th2 ? tono(textureLod(s,u,n).r, th, T) : f;
+  float n = max(0., log2(float(textureSize(s,0).x)*cel/r.z)), a = textureLod(s, v+.012*vec2(sin(v.y*9.+seg*1.2), sin(v.x*8.+seg)), 2.).a;
+  return paso(a,c,th) ? tono(textureLod(s,u,n).r, th, T) : f;
 }
-vec3 tinta(vec3 c, float th, mat3 T, float ll){
-  float l = smoothstep(.04,.8,dot(c,vec3(.3,.59,.11)));
-  return ll>.5 ? (l*1.3>th ? T[1] : T[0]) : tono(l, th, T);
+vec3 tinta(vec3 c, float th, mat3 T){
+  return tono(smoothstep(.04,.8,dot(c,vec3(.3,.59,.11))), th, T);
 }
 void main(){
   vec2 p = vec2(gl_FragCoord.x, res.y-gl_FragCoord.y), c = floor(p/cel), q = (c+.5)*cel;
-  float th = bayer(c), m = bayer(c+vec2(3,5)), u = q.x/res.x, y = q.y/res.y;
-  float onda = .06*sin(u*5.3+1.7+t*2.)+.035*sin(u*11.7+.4-t*3.);
-  float k = clamp((t*(1.+span+.2)-.1-(1.-y)+onda)/span, 0., 1.);
+  float th = bayer(c), m = bayer(c+vec2(3,5)), y = (floor(c.y/4.)+.5)*4.*cel/res.y;
+  float k = clamp((t*(1.+span+.2)-.1-(1.-y))/span, 0., 1.);
   k = max(k, 1.-smoothstep(0.,.35,entra*1.35-y));
   // primero se decide qué toca (0 y 3 pintura, 1 y 2 tinta) y solo se lee esa: lo caro son las texturas
-  float z = k*3.; int f = z<1. ? (m<z ? 1 : 0) : z<2. ? (m<z-1. ? 2 : 1) : (m<z-2. ? 3 : 2);
+  float z = k*3.; int f = lleno>.5 ? (paso(k,c,th) ? 3 : 0) : z<1. ? (m<z ? 1 : 0) : z<2. ? (paso(z-1.,c,th) ? 2 : 1) : (m<z-2. ? 3 : 2);
   bool es = f>1, seca = f==1||f==2; vec2 w = seca ? q : p; vec4 x; vec3 s;
   if(es) x = lee(B,rB,fot,0.,w); else x = lee(A,rA,fot,lleno,w);
-  if(seca ? x.a>=.5 : x.a>.99) s = x.rgb; else if(es) s = sitio(LB,sB,fB,tB,q,th,m); else s = sitio(LA,sA,fA,tA,q,th,m);
-  if(seca){ if(x.a>=.5) s = es ? tinta(x.rgb,th,tB,0.) : tinta(x.rgb,th,tA,lleno); } else s = mix(s,x.rgb,x.a);
+  if(seca ? x.a>=.5 : x.a>.99) s = x.rgb; else if(es) s = sitio(LB,sB,fB,tB,q,c,th); else s = sitio(LA,sA,fA,tA,q,c,th);
+  if(seca){ if(x.a>=.5) s = es ? tinta(x.rgb,th,tB) : tinta(x.rgb,th,tA); } else s = mix(s,x.rgb,x.a);
   o = vec4(s, 1);
 }`;
 // sombra, medio y luz de cada fondo: el tramado nunca sale de su color
@@ -64,7 +70,7 @@ if (gl) {
   // escenas: la portada, el rojo en que se deshace y una por cada sección con data-fondo
   const escena = (f, img, lugar, el) => ({ el, img, lugar, f: rgb(f), T: TONOS[f].flatMap(rgb), x: img ? textura(img) : vacia, l: lugar ? textura(lugar) : vacia });
   const secciones = [...document.querySelectorAll("[data-fondo]")].map((el) => escena(el.dataset.fondo, el.querySelector("img.tux"), el.querySelector("img.lugar"), el));
-  const rojo = escena("#e62d1f"), pintura = { ...escena("#04262a", fondo), T: ["#04262a", "#e62d1f", "#e62d1f"].flatMap(rgb) };
+  const rojo = escena("#e62d1f"), pintura = escena("#04262a", fondo);
   const caja = (img) => { if (!img) return [0, 0, 0, 0]; const r = img.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v * dpr); };
   function pinta(ahora) {
     pedido = 0; const w = innerWidth, h = lienzo.clientHeight, dt = Math.min(50, ahora - antes); antes = ahora; dpr = Math.min(devicePixelRatio || 1, 1.5);

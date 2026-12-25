@@ -50,7 +50,7 @@ Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tr
 
 ## Movimiento
 
-- **Tramado** (`tramado.js`): es la transición de toda la página y sigue al scroll con un poco de inercia. Matriz ordenada 8×8 limpia, sin ruido; celda de 4 px (3 en móvil). Solo usa tres tonos del fondo de su sección (`TONOS`): **nunca blanco**.
+- **Tramado** (`tramado.js`): es la transición de toda la página y sigue al scroll con un poco de inercia. Tres tamaños de píxel: grandes (16 px) con el reparto del cartel, cada uno al azar y más densos hacia abajo; medianos (8 px) y pequeños (4 px, en matriz de Bayer) dentro de los grandes que están a punto de encenderse. En móvil, 12, 6 y 3 px. El interior de las manchas, solo Bayer. Solo usa tres tonos del fondo de su sección (`TONOS`): **nunca blanco**.
 - **Juegos:** la escena se queda clavada y se deshace en la siguiente; el Tux se mueve más que su sitio, y eso da profundidad. En móvil, Tux y texto suben juntos.
 - **Títulos:** suben con el scroll como texto normal. Sin destaparse, sin aparecer.
 - **Ratón:** la escena no reacciona al pasar por encima. Se probó un círculo tramado y Héctor lo quitó.
@@ -82,6 +82,7 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: portada a partir del pie «Wild Hunt» que mandó Héctor, sin su rúbrica, sus círculos ni sus coordenadas.
 - 2026-12-25: horarios y equipos en subpáginas o tarjetas que se abren, por decidir. No se sigue al pie de la letra el boceto de z4na14.
 - 2026-12-25: elegido el tramado Grabado, sin blanco. Descartados Píxel y Semitono.
+- 2026-12-25: inscripción con un Tux en el podio levantando un trofeo a dos manos; el trofeo sube y baja, sin girar.
 - 2026-12-25: Tuxes de los juegos más pequeños, con su sitio detrás. Rechazado el título que se destapaba.
 - 2026-12-25: reglas de trabajo adaptadas de HackUC3M. Se trae el método, no su estética.
 - 2026-12-25: rechazadas las primeras animaciones de los juegos, por moverse demasiado, y sus objetos, por no parecer óleo. Todo lo que acompaña a un Tux se pinta como él. Héctor aprueba el boceto animado en la página antes del render final.

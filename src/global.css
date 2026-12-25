@@ -18,10 +18,10 @@ h1, h2, p { text-wrap: balance; }
 
 /* portada: la pintura se queda fija mientras se deshace en el rojo */
 /* content-visibility: fuera de la vista, la pelea de la portada deja de gastar fotogramas */
-.pista { height: 190svh; --borde: .69; content-visibility: auto; }
-.portada { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 var(--lado) clamp(1rem, 3svh, 2rem); --u: min(100vw, 155svh); --alto: calc(var(--u) * .4982); --arriba: clamp(-3rem, -4svh, 0rem); }
-/* el cuadro cubre siempre la pantalla hasta los pies de los Tuxes, sin repetirse */
-.fondo { position: absolute; top: 0; left: 50%; translate: -50% 0; max-width: none; width: max(100vw, calc((var(--arriba) + var(--alto)) / .4982)); height: auto; }
+.pista { height: 190svh; content-visibility: auto; }
+.portada { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 var(--lado) clamp(1rem, 3svh, 2rem); --u: min(100vw, 155svh); --alto: calc(var(--u) * .4982); --arriba: clamp(-3rem, -4svh, 0rem); --suelo: calc(var(--arriba) + var(--alto)); }
+/* el cuadro cubre siempre la pantalla hasta los pies de los Tuxes, sin repetirse. Se coloca por los pies de los pingüinos de atrás (al 71 % del cuadro), que asoman sobre la franja como en el cartel */
+.fondo { position: absolute; --ancho: max(100vw, var(--suelo) / .4982); top: min(0px, var(--suelo) * .78 - var(--ancho) * .4982 * .71); left: 50%; translate: -50% 0; max-width: none; width: var(--ancho); height: auto; }
 .gl .fondo { visibility: hidden; }
 .escena { position: absolute; top: 0; left: 50%; width: var(--u); height: var(--alto); translate: -50% var(--arriba); }
 .grupo { position: absolute; }
@@ -71,15 +71,14 @@ h1, h2, p { text-wrap: balance; }
 
 /* móvil tumbado */
 @media (max-height: 30rem) and (min-aspect-ratio: 1) {
-  .pista { --borde: .6; }
   .datos { flex-wrap: nowrap; gap: 1rem; }
   .datos p:first-child { flex: none; }
   .datos strong { font-size: 1em; }
   .boton { padding: .5em 1em; }
 }
 @media (max-aspect-ratio: 1) {
-  .pista { --borde: .66; }
   .portada { --u: min(196vw, 96svh); --arriba: calc((111svh - 19rem - var(--alto) * .9) / 2); }
+  .fondo { top: 0; }
   .escena { translate: -49% var(--arriba); }
   .grupo.teclado { translate: 21% 0; }
   .grupo.mando { translate: -29% 0; }

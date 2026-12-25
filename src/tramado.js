@@ -57,7 +57,7 @@ if (gl) {
     if (img) { img.addEventListener("load", sube); if (img.complete && img.naturalWidth) sube(); }
     return x;
   };
-  const mide = () => { for (const s of secciones) { s.y = s.el.offsetTop; s.h = s.el.offsetHeight; } largo = pista.offsetHeight; borde = +getComputedStyle(pista).getPropertyValue("--borde"); pide(); };
+  const mide = () => { for (const s of secciones) { s.y = s.el.offsetTop; s.h = s.el.offsetHeight; } largo = pista.offsetHeight; borde = ($(".rotulo").getBoundingClientRect().top - $(".portada").getBoundingClientRect().top) / lienzo.clientHeight + .03; pide(); };
   const vacia = textura(), pista = $(".pista"), fondo = $("img.fondo");
   // t0: la entrada empieza cuando llega el cuadro. y persigue al scroll con inercia
   let y = scrollY, antes = 0, t0 = Infinity, pedido = 0, dpr = 1, enJuegos = false, largo = 0, borde = 0;
@@ -77,10 +77,10 @@ if (gl) {
       s.el.classList.toggle("cerca", y > 0 && s.y - y < h * 2.5 && x < 1);
       if (e > 0 && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
     });
-    // bordes de la franja, en altura desde abajo. En la portada parte de --borde, donde empieza el rótulo
+    // bordes de la franja, en altura desde abajo. En la portada acaba justo bajo el borde del rótulo (borde), como en el cartel
     const enPortada = i < 0, t = enPortada ? tope(y / Math.max(1, largo - h)) : llega[i], a = enPortada ? pintura : secciones[i - 1] ?? rojo, b = enPortada ? rojo : secciones[i];
     // en el móvil se abre mucho menos: un tercio de la pantalla como mucho
-    const [abre, corre, tarda] = w < 700 || h < 480 ? [.16, 1.32, 1.5] : [.24, 2.1, 2.6];
+    const [abre, corre, tarda] = w < 700 || h < 480 ? [.16, 1.32, 1.5] : [.17, 2.1, 2.6];
     const b0 = enPortada ? 1 - borde : 0, a0 = enPortada ? b0 + abre : 0, abajo = b0 + (1 - b0) * t ** tarda, arriba = a0 + (corre - a0) * t ** 1.1 + .001;
     const entra = i >= 0 || (quieto.matches && t0 < Infinity) ? 1 : tope((ahora - t0) / 1100);
     [[a, "A", 0], [b, "B", 1]].forEach(([s, l, n]) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, s.x); gl.activeTexture(gl.TEXTURE2 + n); gl.bindTexture(gl.TEXTURE_2D, s.l); gl.uniform4fv(u["r" + l], caja(s.img)); gl.uniform4fv(u["s" + l], caja(s.lugar)); gl.uniform3fv(u["f" + l], s.f); gl.uniformMatrix3fv(u["t" + l], false, s.T); });

@@ -50,7 +50,7 @@ Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tr
 
 ## Movimiento
 
-- **Tramado** (`tramado.js`): es la transición de toda la página y sigue al scroll con un poco de inercia. Tres tamaños de píxel: grandes (16 px) con el reparto del cartel, cada uno al azar y más densos hacia abajo; medianos (8 px) y pequeños (4 px, en matriz de Bayer) dentro de los grandes que están a punto de encenderse. En móvil, 12, 6 y 3 px. El interior de las manchas, solo Bayer. Solo usa tres tonos del fondo de su sección (`TONOS`): **nunca blanco**.
+- **Tramado** (`tramado.js`): es la transición de toda la página y sigue al scroll con un poco de inercia. Tres tamaños de píxel: grandes (12 px) con el reparto del cartel, cada uno al azar y más densos hacia abajo; medianos (6 px) y pequeños (3 px, en matriz de Bayer) dentro de los grandes que están a punto de encenderse. En móvil, 8, 4 y 2 px. Más grandes no: Héctor los probó a 16 px y no le gustaron. El interior de las manchas, solo Bayer. Solo usa tres tonos del fondo de su sección (`TONOS`): **nunca blanco**.
 - **Juegos:** la escena se queda clavada y se deshace en la siguiente; el Tux se mueve más que su sitio, y eso da profundidad. En móvil, Tux y texto suben juntos.
 - **Títulos:** suben con el scroll como texto normal. Sin destaparse, sin aparecer.
 - **Ratón:** la escena no reacciona al pasar por encima. Se probó un círculo tramado y Héctor lo quitó.

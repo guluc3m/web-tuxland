@@ -90,7 +90,7 @@ if (gl) {
     [[a, "A", 0], [b, "B", 1]].forEach(([s, l, n]) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, s.x); gl.activeTexture(gl.TEXTURE2 + n); gl.bindTexture(gl.TEXTURE_2D, s.l); gl.uniform4fv(u["r" + l], caja(s.img)); gl.uniform4fv(u["s" + l], caja(s.lugar)); gl.uniform3fv(u["f" + l], s.f); gl.uniformMatrix3fv(u["t" + l], false, s.T); });
     // vaivén de péndulo: se para en los extremos y siempre pasa por el dibujo del medio (0)
     const v = quieto.matches ? 0 : Math.sin(ahora / 190);
-    for (const [k, n] of Object.entries({ cel: Math.round((w < 700 ? 3 : 4) * dpr), t, span, entra, lleno: ll, seg: quieto.matches ? 0 : ahora / 1000 % 3600, fot: v > .5 ? 1 : v < -.5 ? 2 : 0 })) gl.uniform1f(u[k], n);
+    for (const [k, n] of Object.entries({ cel: Math.round((w < 700 ? 2 : 3) * dpr), t, span, entra, lleno: ll, seg: quieto.matches ? 0 : ahora / 1000 % 3600, fot: v > .5 ? 1 : v < -.5 ? 2 : 0 })) gl.uniform1f(u[k], n);
     gl.uniform2f(u.res, W, H); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if ((entra < 1 && t0 < Infinity) || y !== scrollY) pide();
   }

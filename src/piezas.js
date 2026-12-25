@@ -12,7 +12,7 @@ const PIEZAS = {
   // la ráfaga: 24 balas que suben y se abren; el cargador se vacía debajo, con su bala al lado
   cs2(p, t, luz, medio) {
     const n = Math.min(24, Math.floor(t % 4.6 * 9));
-    for (const [x, y, w, h, c] of [[2, 17, 1, 1, luz], [1, 18, 3, 2, luz], [0, 20, 5, 2, luz], [0, 22, 5, 5, CREMA], [1, 27, 3, 1, CREMA], [0, 28, 5, 2, CREMA]]) p(x, y, c, w, h);
+    ["....LL", "...LLL", "..CCL.", ".CCC..", "CCC...", ".C...."].forEach((f, y) => [...f].forEach((c, x) => c !== "." && p(x, 24 + y, c === "L" ? luz : CREMA)));
     for (let i = 0; i < 24; i++) p(8 + i * 3, 27, i < 24 - n ? CREMA : medio, 1, 3);
     for (let i = 0; i < n; i++) p(rafaga[i][0], rafaga[i][1], i > n - 3 && n < 24 ? CREMA : luz, 2, 2);
   },

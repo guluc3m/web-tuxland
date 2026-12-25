@@ -46,7 +46,7 @@ Crema sobre rojo da 3,85:1, así que ahí el texto va a 24 px o más. El pequeñ
 
 ## Forma
 
-Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tramado; no se añaden píxeles de adorno.
+Esquinas rectas, sin sombras ni marcos. Lo pixelado es el rótulo, el tramado y las piezas vivas, que comparten rejilla; no se añaden píxeles de adorno.
 
 ## Movimiento
 
@@ -58,6 +58,9 @@ Esquinas rectas, sin sombras ni marcos. Lo único pixelado es el rótulo y el tr
 - **Ratón:** la escena no reacciona al pasar por encima. Se probó un círculo tramado y Héctor lo quitó.
 - **Rendimiento:** el lienzo lee una sola imagen por píxel; las variables de CSS van en la sección visible, nunca en `:root`.
 - **Tuxes:** tres fotogramas como mucho, a saltos y en péndulo: extremo, medio, otro extremo, medio. Cada uno a su ritmo. Se mueven poco: una sola articulación y unos grados, como en la portada; cuerpo, cara y pies quietos. La pincelada sí cambia de un fotograma a otro, como si se repintara el cuadro.
+- **Piezas vivas** (`piezas.js`): una por juego, pequeña y del lado del texto, y cuenta cómo se juega: ráfaga, circuito, círculos que se pulsan, combate por turnos, gol. Cada celda es medio bloque del tramado y los colores son los de su sección. **Esperan quietas y arrancan de cero al llegar a su sección** (Héctor, 2026-12-25).
+- **Cuadro del torneo:** en el cierre, debajo del podio y subiendo hasta el Tux de la copa. Nunca junto a la lista de juegos: parecía que competían entre ellos.
+- **Botón:** se rellena por bloques al pasar por encima o al pulsarlo.
 - **Hover** solo donde hay ratón; nada depende de él.
 - Con «reducir movimiento», fotograma quieto y sin entrada. Sin WebGL, la página se ve entera con sus imágenes.
 
@@ -71,7 +74,7 @@ El servidor es flojo: la portada no pasa de 200 KB en móvil ni de 300 en escrit
 
 - Los originales van en `src/assets/` en WebP a calidad 95; Astro saca de ahí el AVIF (calidad 38) y los tamaños. Nunca un `<img>` directo a un original.
 - Solo la portada carga de entrada. Lo demás, `loading="lazy"`.
-- Detrás de cada Tux, una mancha con el sitio de su juego (`src/assets/lugares/`, hechos con `arte/web/lugares.sh`): grises de 480 px que el lienzo trama en vivo. Diseños propios. No hay texto encima.
+- Detrás de cada Tux, una mancha con el sitio de su juego y con su silueta (arco y cajas, pancarta, montañas, focos); la del trofeo es ovalada (`src/assets/lugares/`, hechos con `arte/web/lugares.sh`): grises de 480 px que el lienzo trama en vivo. Diseños propios. No hay texto encima.
 - El fondo cubre la pantalla y no se repite ni se refleja. Las figuras van aparte, con su pedestal.
 
 ## Tuxes
@@ -96,3 +99,5 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: Counter Strike, sentado como el Tux clásico y apuntando con el teclado. Pokémon, brazo de largo natural y sin criaturas.
 - 2026-12-25: Pokémon, Tux solo y con la bola roja y crema (`arte/mandos/bola`) en lugar de la cápsula: lo decide Héctor.
 - 2026-12-25: el fondo del trofeo se queda como está, con su público, focos y confeti. Héctor vio un boceto con pocos pingüinos grandes y lanzas de cable, y prefiere el de antes.
+- 2026-12-25: Héctor aprueba el boceto con piezas vivas, siluetas por sitio, títulos más grandes junto al Tux, fecha en primer plano, ficha de cada juego (horario, formato, equipos), tira lateral, cierre con lugar y calendario, 404 y firma «made with ♥ by toriomg» con el corazón en píxeles.
+- 2026-12-25: mientras `inscripcion` sea `null`, el botón de la portada dice «Ver torneos». No se promete una inscripción que no existe. Lo pendiente de cada juego es un cursor parpadeando, no «por confirmar» repetido.

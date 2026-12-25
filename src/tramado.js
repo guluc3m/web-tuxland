@@ -77,7 +77,8 @@ if (gl) {
     secciones.forEach((s, n) => {
       if (!s.img) return; const e = llega[n], x = llega[n + 1] ?? 0;
       s.el.classList.toggle("cerca", y > 0 && s.y - y < h * 2.5 && x < 1);
-      if (e > 0 && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
+      const sale = s.dentro && !e; s.dentro = e > 0; // al salir por arriba, una última vez con 0: si no, tras un salto el título se queda a la vista
+      if ((e > 0 || sale) && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
     });
     // la barra del navegador y la tira de juegos siguen a la escena
     if (i !== visto) { visto = i; document.querySelector("meta[name=theme-color]").content = i < 0 ? "#04262a" : secciones[i].el.dataset.fondo; tira.forEach((a, n) => n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); tira[0].parentElement.classList.toggle("fuera", i < 0); }

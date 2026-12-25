@@ -1,6 +1,6 @@
 # Tuxland
 
-Web de la LAN party del GUL UC3M. Astro estático, CSS normal, un script. Sin React, Tailwind ni librerías de componentes: de un ejemplo de fuera se copia la idea, no sus dependencias.
+Web de la LAN party del GUL UC3M. Astro estático, CSS normal y dos scripts (`tramado.js`, el fondo; `piezas.js`, la pieza viva de cada juego). Sin React, Tailwind ni librerías de componentes: de un ejemplo de fuera se copia la idea, no sus dependencias.
 
 - **`DESIGN.md` manda.** Léelo antes de tocar cualquier cosa visual. Si el código lo contradice, manda el documento. Una decisión nueva o un «esto no» de Héctor se apunta allí, con fecha.
 - **Datos** en `src/datos.json`. Lo que no está confirmado va en `null` y la web dice «por confirmar». No se inventan horarios, premios, plazas, asociaciones ni participantes.

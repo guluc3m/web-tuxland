@@ -59,8 +59,8 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
         <section class="juego" id={j.id} data-fondo={j.fondo} style={`--fondo:${j.fondo}`}>
           <div>
             <div class="texto">
-              <h2>{j.nombre.split(" ").map((p, i) => <><span class="tapa"><span style={`--i:${i}`}>{p}</span></span>{" "}</>)}</h2>
-              <p class="tapa"><span style="--i:2">Horario: {j.horario ?? "por confirmar"}</span></p>
+              <h2>{j.nombre}</h2>
+              <p>Horario: {j.horario ?? "por confirmar"}</p>
             </div>
             <div class="marco">
               {lugares[j.id] && <Image class="lugar" src={lugares[j.id]} alt="" width={480} quality={60} loading="lazy" />}

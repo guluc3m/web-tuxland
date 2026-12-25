@@ -76,11 +76,11 @@ if (gl) {
     const hacia = (de, a, ms, fin) => (quieto.matches || Math.abs(a - de) < fin ? a : de + (a - de) * (1 - Math.exp(-dt / ms)));
     y = hacia(y, scrollY, 55, .3); rx = hacia(rx, mx, 40, .3); ry = hacia(ry, my, 40, .3); calor = hacia(calor, dentro, 80, .01);
     const llega = secciones.map((s) => tope(1 - (s.y - y) / h)), i = llega.findLastIndex((v) => v > 0); enJuegos = i >= 0;
-    // --e entra, --x sale, --q recorre la parada: el CSS mueve Tux y sitio a distinta velocidad
+    // --e entra, --x sale (con 0, sin suavizar: el texto sube como en una página normal), --q recorre la parada: el CSS mueve Tux y sitio a distinta velocidad
     secciones.forEach((s, n) => {
       if (!s.img) return; const e = llega[n], x = llega[n + 1] ?? 0;
-      s.el.classList.toggle("cerca", s.y - y < h * 2.5 && x < 1); s.el.classList.toggle("dentro", e > .62 && x < .3);
-      if (e > 0 && x < 1) for (const [k, v] of [["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))], ["--mx", rx / w - .5], ["--my", ry / h - .5]]) s.el.style.setProperty(k, v.toFixed(4));
+      s.el.classList.toggle("cerca", s.y - y < h * 2.5 && x < 1);
+      if (e > 0 && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))], ["--mx", rx / w - .5], ["--my", ry / h - .5]]) s.el.style.setProperty(k, v.toFixed(4));
     });
     let a, b, t, ll = 0, span = .8;
     if (i < 0) { const q = tope(y / Math.max(1, largo - h)); a = pintura; b = rojo; span = .34; t = borde + (1 - borde) * q; ll = 1; }

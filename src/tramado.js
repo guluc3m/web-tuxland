@@ -1,13 +1,13 @@
-// Un solo lienzo detrás de la página. Cada escena es un color con un Tux y el sitio donde está; al bajar, una se deshace en la siguiente:
-// pintura -> tres tonos del fondo -> los tres tonos de la siguiente -> pintura. Nunca blanco.
-// Tres tamaños de píxel: los grandes, repartidos al azar como en el cartel; medianos y pequeños (Bayer), dentro de los grandes que están a punto de encenderse.
+// Un solo lienzo detrás de la página. Cada escena es un color con un Tux y el sitio donde está. Al bajar, la siguiente corrompe a la anterior en bloques:
+// unos sueltos al principio, racimos que crecen a distinta altura y, cada vez más deprisa, todo. No hay banda ni borde recto, y un bloque cambiado no vuelve atrás.
 const FRAG = `#version 300 es
 precision highp float;
-uniform sampler2D A, B, LA, LB; uniform vec4 rA, rB, sA, sB; uniform vec3 fA, fB; uniform mat3 tA, tB; uniform vec2 res; uniform float cel, t, span, entra, fot, lleno, seg;
+uniform sampler2D A, B, LA, LB; uniform vec4 rA, rB, sA, sB; uniform vec3 fA, fB; uniform mat3 tA, tB; uniform vec2 res; uniform float cel, avance, entra, fot, lleno, seg, semilla;
 out vec4 o;
 float bayer(vec2 c){ int x=int(mod(c.x,8.)), y=int(mod(c.y,8.)), v=0; for(int i=0;i<3;i++){ int a=(x>>i)&1, b=(y>>i)&1; v |= ((a^b)<<(5-2*i)) | (b<<(4-2*i)); } return (float(v)+.5)/64.; }
 float azar(vec2 p){ p = fract(p*vec2(.1031,.1030)); p += dot(p, p.yx+33.33); return fract((p.x+p.y)*p.x*7.); }
-// cada píxel grande se forma por pasos según lo que le falta (d): puntos de Bayer, cuartos medianos y el bloque entero
+float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f *= f*(3.-2.*f); return mix(mix(azar(i),azar(i+vec2(1,0)),f.x), mix(azar(i+vec2(0,1)),azar(i+1.),f.x), f.y); }
+// borde de las manchas: cada píxel grande se forma por pasos según lo que le falta (d): puntos de Bayer, cuartos medianos y el bloque entero
 bool paso(float k, vec2 c, float th){
   float d = azar(floor(c/4.))*.98+.01-k; if(d<=0.) return true; if(k<=0.) return false;
   if(d<.2 && azar(floor(c/2.)+71.)>d*4.) return true;
@@ -28,21 +28,15 @@ vec3 sitio(sampler2D s, vec4 r, vec3 f, mat3 T, vec2 q, vec2 c, float th){
   float n = max(0., log2(float(textureSize(s,0).x)*cel/r.z)), a = textureLod(s, v+.012*vec2(sin(v.y*9.+seg*1.2), sin(v.x*8.+seg)), 2.).a;
   return paso(a,c,th) ? tono(textureLod(s,u,n).r, th, T) : f;
 }
-vec3 tinta(vec3 c, float th, mat3 T){
-  return tono(smoothstep(.04,.8,dot(c,vec3(.3,.59,.11))), th, T);
-}
 void main(){
-  vec2 p = vec2(gl_FragCoord.x, res.y-gl_FragCoord.y), c = floor(p/cel), q = (c+.5)*cel;
-  float th = bayer(c), m = bayer(c+vec2(3,5)), y = (floor(c.y/4.)+.5)*4.*cel/res.y;
-  float k = clamp((t*(1.+span+.2)-.1-(1.-y))/span, 0., 1.);
-  k = max(k, 1.-smoothstep(0.,.35,entra*1.35-y));
-  // primero se decide qué toca (0 y 3 pintura, 1 y 2 tinta) y solo se lee esa: lo caro son las texturas
-  float z = k*3.; int f = lleno>.5 ? (paso(k,c,th) ? 3 : 0) : z<1. ? (m<z ? 1 : 0) : z<2. ? (paso(z-1.,c,th) ? 2 : 1) : (m<z-2. ? 3 : 2);
-  bool es = f>1, seca = f==1||f==2; vec2 w = seca ? q : p; vec4 x; vec3 s;
-  if(es) x = lee(B,rB,fot,0.,w); else x = lee(A,rA,fot,lleno,w);
-  if(seca ? x.a>=.5 : x.a>.99) s = x.rgb; else if(es) s = sitio(LB,sB,fB,tB,q,c,th); else s = sitio(LA,sA,fA,tA,q,c,th);
-  if(seca){ if(x.a>=.5) s = es ? tinta(x.rgb,th,tB) : tinta(x.rgb,th,tA); } else s = mix(s,x.rgb,x.a);
-  o = vec4(s, 1);
+  vec2 p = vec2(gl_FragCoord.x, res.y-gl_FragCoord.y), c = floor(p/cel), q = (c+.5)*cel, C = floor(c/4.); float th = bayer(c), y = (C.y+.5)*4.*cel/res.y, z = azar(C);
+  // cuánto resiste cada bloque: lo que le falta desde abajo, el racimo en que está y su propia suerte
+  vec2 S = C+semilla; float racimo = .65*ruido(S/11.)+.35*ruido(S/4.+30.);
+  float aguante = lleno>.5 ? (1.-y)+.14*racimo+.2*z : .45*(1.-y)+.75*racimo+.22*z;
+  bool es = aguante<avance || entra*1.35-y<.35*z;
+  vec4 x; vec3 s = vec3(0);
+  if(es){ x = lee(B,rB,fot,0.,p); if(x.a<.99) s = sitio(LB,sB,fB,tB,q,c,th); } else { x = lee(A,rA,fot,lleno,p); if(x.a<.99) s = sitio(LA,sA,fA,tA,q,c,th); }
+  o = vec4(mix(s,x.rgb,x.a), 1);
 }`;
 // sombra, medio y luz de cada fondo: el tramado nunca sale de su color
 const TONOS = { "#04262a": ["#021417", "#0b484e", "#3f9f9f"], "#040709": ["#010203", "#17252a", "#647a80"], "#e62d1f": ["#9c1a12", "#d3271b", "#ff7a5c"] };
@@ -53,7 +47,7 @@ if (gl) {
   const pr = gl.createProgram();
   sh(gl.VERTEX_SHADER, "#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID<<1&2, gl_VertexID&2)*2.-1., 0, 1); }");
   sh(gl.FRAGMENT_SHADER, FRAG); gl.linkProgram(pr); gl.useProgram(pr);
-  const u = Object.fromEntries("A B LA LB rA rB sA sB fA fB tA tB res cel t span entra fot lleno seg".split(" ").map((n) => [n, gl.getUniformLocation(pr, n)]));
+  const u = Object.fromEntries("A B LA LB rA rB sA sB fA fB tA tB res cel avance entra fot lleno seg semilla".split(" ").map((n) => [n, gl.getUniformLocation(pr, n)]));
   ["A", "B", "LA", "LB"].forEach((n, i) => gl.uniform1i(u[n], i)); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   const pide = () => { pedido ||= requestAnimationFrame(pinta); };
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -83,14 +77,14 @@ if (gl) {
       s.el.classList.toggle("cerca", s.y - y < h * 2.5 && x < 1);
       if (e > 0 && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
     });
-    let a, b, t, ll = 0, span = .8;
-    if (i < 0) { const q = tope(y / Math.max(1, largo - h)); a = pintura; b = rojo; span = .34; t = borde + (1 - borde) * q; ll = 1; }
-    else { a = i ? secciones[i - 1] : rojo; b = secciones[i]; t = llega[i]; }
+    // avance: sube despacio y se acelera. En la portada parte de --borde, la altura desde la que todo es rojo
+    let a = pintura, b = rojo, avance = 1.34 - borde + (borde + .01) * tope(y / Math.max(1, largo - h)) ** 1.5;
+    if (i >= 0) { a = secciones[i - 1] ?? rojo; b = secciones[i]; avance = 1.43 * llega[i] ** 1.6; }
     const entra = i >= 0 || (quieto.matches && t0 < Infinity) ? 1 : tope((ahora - t0) / 1100);
     [[a, "A", 0], [b, "B", 1]].forEach(([s, l, n]) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, s.x); gl.activeTexture(gl.TEXTURE2 + n); gl.bindTexture(gl.TEXTURE_2D, s.l); gl.uniform4fv(u["r" + l], caja(s.img)); gl.uniform4fv(u["s" + l], caja(s.lugar)); gl.uniform3fv(u["f" + l], s.f); gl.uniformMatrix3fv(u["t" + l], false, s.T); });
     // vaivén de péndulo: se para en los extremos y siempre pasa por el dibujo del medio (0)
     const v = quieto.matches ? 0 : Math.sin(ahora / 190);
-    for (const [k, n] of Object.entries({ cel: Math.round((w < 700 ? 2 : 3) * dpr), t, span, entra, lleno: ll, seg: quieto.matches ? 0 : ahora / 1000 % 3600, fot: v > .5 ? 1 : v < -.5 ? 2 : 0 })) gl.uniform1f(u[k], n);
+    for (const [k, n] of Object.entries({ cel: Math.round((w < 700 ? 2 : 3) * dpr), avance, entra, lleno: +(a === pintura), semilla: i * 17 + 17, seg: quieto.matches ? 0 : ahora / 1000 % 3600, fot: v > .5 ? 1 : v < -.5 ? 2 : 0 })) gl.uniform1f(u[k], n);
     gl.uniform2f(u.res, W, H); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if ((entra < 1 && t0 < Infinity) || y !== scrollY) pide();
   }

@@ -33,9 +33,9 @@ void main(){
   bool es = pow(clamp((arriba-1.+y)/(arriba-abajo),0.,1.),1.5)>z*.98+.01 || entra*1.35-y<.35*z;
   vec4 x; vec3 s = vec3(0);
   if(es){ x = lee(B,rB,fot,0.,p); if(x.a<.99) s = sitio(LB,sB,fB,tB,q,c,th); } else { x = lee(A,rA,fot,lleno,p); if(x.a<.99) s = sitio(LA,sA,fA,tA,q,c,th); }
-  // papel granulado, como en las pegatinas del GUL: puntitos sueltos y alguna mota. Solo en los fondos, no en los Tuxes
-  vec2 g = floor(p/max(1.,floor(cel/2.))); float luz = max(s.r,max(s.g,s.b)), mota = azar(floor(p/cel*1.5)+311.);
-  s += (azar(g+17.)+azar(g.yx+53.)-1.)*(.075+.07*luz) + (mota>.9985 ? .06+.12*luz : mota<.002 ? -.04-.2*luz : 0.);
+  // papel granulado, muy leve: uno de cada cuatro puntitos, más oscuro que el fondo (o más claro si el fondo es oscuro). Los Tuxes no lo llevan
+  float g = azar(floor(p/max(1.,floor(cel/2.)))+17.);
+  s += max(0.,g-.75)*4.*(max(s.r,s.g)>.4 ? -.1 : .035);
   o = vec4(mix(s,x.rgb,x.a), 1);
 }`;
 // sombra, medio y luz de cada fondo: el tramado nunca sale de su color

@@ -45,7 +45,7 @@ void main(){
 const TONOS = { "#04262a": ["#021417", "#0b484e", "#3f9f9f"], "#040709": ["#010203", "#17252a", "#647a80"], "#e62d1f": ["#9c1a12", "#d3271b", "#ff7a5c"] };
 const $ = (s) => document.querySelector(s), raiz = document.documentElement, lienzo = $("#lienzo"), gl = lienzo.getContext("webgl2", { alpha: false, antialias: false, depth: false });
 if (gl) {
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)"), clavado = matchMedia("not ((pointer: coarse) or (max-aspect-ratio: 1))"), alto = () => lienzo.clientHeight / (clavado.matches ? 1 : 1.3), tope = (v) => Math.min(1, Math.max(0, v)), suave = (v) => 1 - (1 - v) ** 3;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)"), clavado = matchMedia("not ((pointer: coarse) or (max-aspect-ratio: 1))"), alto = () => lienzo.clientHeight / (clavado.matches ? 1 : 1.3), tope = (v) => Math.min(1, Math.max(0, v));
   const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); };
   const pr = gl.createProgram();
   sh(gl.VERTEX_SHADER, "#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID<<1&2, gl_VertexID&2)*2.-1., 0, 1); }");
@@ -78,12 +78,12 @@ if (gl) {
     // sin salirse de la página, que si no la alargaría
     const fin = secciones.at(-1), cima = clava ? y : Math.max(0, Math.min(y - h * .15, fin.y + fin.h - lienzo.clientHeight)); lienzo.style.translate = clava ? "" : `0 ${cima}px`;
     const llega = secciones.map((s) => tope(1 - (s.y - y) / h)), cruda = (s) => 1 - (s.y - y) / h, i = secciones.findLastIndex((s) => cruda(s) > (clava ? 0 : -.1)); enJuegos = i >= 0;
-    // --e entra, --x sale (con 0, sin suavizar: el texto sube como en una página normal), --q recorre la parada: el CSS mueve Tux y sitio a distinta velocidad
+    // --e0 entra, --x0 sale: el texto sube como en una página normal y el Tux, a algo menos de la mitad, --q recorre la parada: el CSS mueve Tux y sitio a distinta velocidad
     secciones.forEach((s, n) => {
       if (!s.img || !clava) return; const e = llega[n], x = llega[n + 1] ?? 0;
       s.el.classList.toggle("cerca", y > 0 && s.y - y < h * 2.5 && x < 1);
       const sale = s.dentro && !e; s.dentro = e > 0; // al salir por arriba, una última vez con 0: si no, tras un salto el título se queda a la vista
-      if ((e > 0 || sale) && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--e", suave(e)], ["--x", x * x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
+      if ((e > 0 || sale) && x < 1) for (const [k, v] of [["--e0", e], ["--x0", x], ["--q", tope((y - s.y + h) / (s.h + h))]]) s.el.style.setProperty(k, v.toFixed(4));
     });
     // la barra del navegador y la tira de juegos siguen a la escena
     const ve = clava ? i : llega.findLastIndex((v) => v > .5);
@@ -92,7 +92,7 @@ if (gl) {
     // bordes de la franja, en altura desde abajo. En la portada acaba justo bajo el borde del rótulo (borde), como en el cartel
     const enPortada = clava && i < 0, k = clava ? i : Math.max(i, 0), t = enPortada ? tope(y / Math.max(1, largo - h)) : llega[k], a = k < +!clava ? pintura : secciones[k - 1] ?? rojo, b = secciones[k] ?? rojo, falta = Math.min(0, k < 0 ? 0 : cruda(secciones[k])); // falta: lo que aún está bajo la pantalla, que el lienzo sobrante ya enseña
     // en el móvil se abre mucho menos: un tercio de la pantalla como mucho
-    const [abre, corre, tarda] = !clava || w < 700 || h < 480 ? [.16, 1.32, 1.5] : [.17, 2.1, 2.6];
+    const [abre, corre, tarda] = !clava || w < 700 || h < 480 ? [.16, 1.32, 1.5] : [.17, 1.5, 1.7];
     const b0 = enPortada ? 1 - borde : 0, a0 = enPortada ? b0 + abre : 0, abajo = b0 + (1 - b0) * t ** tarda + falta, arriba = a0 + (corre - a0) * t ** 1.1 + .001 + falta;
     const entra = a !== pintura || (quieto.matches && t0 < Infinity) ? 1 : tope((ahora - t0) / 1100);
     [[a, "A", 0], [b, "B", 1]].forEach(([s, l, n]) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, s.x); gl.activeTexture(gl.TEXTURE2 + n); gl.bindTexture(gl.TEXTURE_2D, s.l); gl.uniform4fv(u["r" + l], caja(s.img)); gl.uniform4fv(u["s" + l], caja(s.lugar)); gl.uniform3fv(u["f" + l], s.f); gl.uniformMatrix3fv(u["t" + l], false, s.T); });

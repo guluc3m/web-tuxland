@@ -124,13 +124,13 @@ canvas[data-pieza] { display: block; image-rendering: pixelated; }
 /* con ratón y en apaisado, la portada y cada juego se quedan clavados. Con el dedo, todo sube con la página. La misma consulta está en tramado.js y piezas.js */
 @media not ((pointer: coarse) or (max-aspect-ratio: 1)) {
   #lienzo { position: fixed; height: 100lvh; }
-  .pista { height: 190svh; } .portada { position: sticky; top: 0; }
-  .juego { height: 150svh; } .juego > div { position: sticky; top: 0; }
+  .pista { height: 130svh; } .portada { position: sticky; top: 0; }
+  .juego { height: 120svh; } .juego > div { position: sticky; top: 0; }
   /* con lienzo, cada juego se deshace en el siguiente: el Tux corre más que su sitio */
   .gl .juego > div { position: fixed; inset: 0; pointer-events: none; }
   .gl .juego:not(.cerca) :is(.marco, .pieza) { display: none; } .gl .juego:not(.cerca) .texto { opacity: 0; } /* el texto sigue ahí para los lectores de pantalla */
-  .gl .tux { translate: 0 calc((1 - var(--e, 0)) * 16svh - var(--x, 0) * 12svh); }
-  .gl .lugar { translate: 0 calc((1 - var(--e, 0)) * 6svh - var(--x, 0) * 4svh); scale: calc(.84 + var(--e, 0) * .12 + var(--q, 0) * .1); transform-origin: 50% 83%; }
+  .gl .tux { translate: 0 calc((1 - var(--e0, 0) - var(--x0, 0)) * 45svh); }
+  .gl .lugar { translate: 0 calc((1 - var(--e0, 0) - var(--x0, 0)) * 38svh); scale: calc(.84 + var(--e0, 0) * .12 + var(--q, 0) * .1); transform-origin: 50% 83%; }
   .gl .texto { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); }
   .gl .fin :is(.tux, .lugar) { translate: none; scale: none; }
   @media (prefers-reduced-motion: reduce) { .gl .tux, .gl .lugar { translate: 0 calc((var(--x0, 0) + var(--e0, 0) - 1) * -100svh); scale: none; } }

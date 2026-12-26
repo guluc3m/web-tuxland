@@ -38,7 +38,7 @@ h1, h2, p { text-wrap: balance; }
 .ya .grupo { --b: 12px; mask-size: calc(var(--b) * 24) calc(var(--b) * 132); mask-repeat: repeat-x; animation: sale 1.7s steps(132) .4s backwards; }
 .ya .teclado { animation-delay: .65s; } .ya .mando { animation-delay: .85s; }
 @keyframes sale { from, to { mask-image: var(--hoja); } from { mask-position: 0 calc(var(--b) * -132); } to { mask-position: 0 0; } }
-.logo { position: absolute; top: clamp(1rem, 3svh, 2rem); left: var(--lado); width: clamp(6rem, 9vw, 9rem); height: auto; }
+.logo { position: absolute; top: clamp(1rem, 3svh, 2rem); left: var(--lado); width: clamp(6rem, 9vw, 9rem); } .logo img { display: block; width: 100%; height: auto; }
 .rotulo { position: relative; width: min(100%, 104svh, 78rem); overflow: visible; }
 .rotulo rect { width: 1.04px; height: 1.04px; fill: var(--crema); animation: pon 1ms backwards; animation-delay: calc(.35s + var(--i) * 6ms); }
 .rotulo .sombra { fill: var(--rojo-oscuro); animation: pon 1ms backwards 1.25s; }

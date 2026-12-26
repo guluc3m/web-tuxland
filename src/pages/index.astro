@@ -50,7 +50,7 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
             </div>
           ))}
         </div>
-        <Picture formats={["webp"]} fallbackFormat="webp" class="logo" src={gul} width={300} alt="GUL UC3M" loading="eager" />
+        <a class="logo" href="https://gul.uc3m.es"><Picture formats={["webp"]} fallbackFormat="webp" src={gul} width={300} alt="GUL UC3M" loading="eager" /></a>
         <h1 style="width:100%;display:grid;justify-items:center"><span class="oculto">Tuxland</span><Rotulo /></h1>
         <div class="datos">
           <p><span class="cuando">{dia} {datos.fecha}</span><br />aula {datos.aula}, {datos.direccion.ciudad}</p>

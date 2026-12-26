@@ -90,7 +90,7 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 
 ## Decisiones
 
-- Cartel: paleta 6 (cian oscuro contra rojo), óleo romántico y marco A. Descartados los iconos y los ornamentos.
+- Cartel: paleta 6 (cian oscuro contra rojo), óleo romántico y marco A (cambiado el 2026-12-25, ver abajo). Descartados los iconos y los ornamentos.
 - 2026-12-25: portada a partir del pie «Wild Hunt» que mandó Héctor, sin su rúbrica, sus círculos ni sus coordenadas.
 - 2026-12-25: horarios y equipos en subpáginas o tarjetas que se abren, por decidir. No se sigue al pie de la letra el boceto de z4na14.
 - 2026-12-25: elegido el tramado Grabado, sin blanco. Descartados Píxel y Semitono.
@@ -113,3 +113,6 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-25: Tux de Showdown con la cámara a 9° (`pokemon_v2/pokemon_medio.webp`), para que pise el círculo: el suelo se ve desde arriba. Lleva una sombra de contacto bajo cada pie, dibujada en su sitio (`lugares_exporta.py`).
 - 2026-12-25: Héctor aprueba el repintado de kart, coche, trofeo, DS y mandos de PS4 (`arte/web/objetos_oleo/`): óleo mate, línea blanda y rota, sin brillo de plástico ni detalle de más. Teclado, mando de Wii y NES se quedan como están.
 - 2026-12-25: junto al cargador de Counter-Strike, una bala pequeña a 45°, apuntando arriba a la derecha.
+- 2026-12-26: cartel nuevo (`arte/cartel_v2/`), con el granulado y la pintura de la web. Borde de línea discontinua fina en lugar del marco A. Orden de lectura: Tuxland, «la LAN party de la UC3M» (única negrita, solo en el cartel), «ENTRADA GRATUITA», día y aula, juegos. Bajo el número, en pequeño, «aula» y «EPS · Leganés».
+- 2026-12-26: el QR del cartel va en negro sobre blanco. Es la única excepción a la paleta: en crema sobre rojo hay lectores que no lo leen.
+- 2026-12-26: el logo del GUL de la portada enlaza a gul.uc3m.es.

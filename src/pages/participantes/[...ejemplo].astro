@@ -9,9 +9,11 @@ import Pie from "../../components/Pie.astro";
 import Rotulo from "../../components/Rotulo.astro";
 import Tux from "../../components/Tux.astro";
 import datos from "../../datos.json";
+import { og } from "../../seo";
 import hoja from "../../assets/bloques.svg?url&inline";
 
 export const getStaticPaths = () => [undefined, ...(import.meta.env.DEV ? ["ejemplo"] : [])].map((ejemplo) => ({ params: { ejemplo } }));
+const abs = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).href : ruta), descripcion = `Quién juega en Tuxland, la LAN party de la UC3M, el ${datos.fecha}.`;
 const { ejemplo } = Astro.params, raiz = import.meta.env.BASE_URL;
 const { asociaciones, juegos } = (await getEntry("participantes", ejemplo ?? "participantes"))!.data;
 
@@ -55,7 +57,9 @@ const parrilla = secciones.find((s) => s.id === "mariokart")!;
     <link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={`${raiz}favicon.svg?v=2`} />
     <title>Participantes · Tuxland</title>
-    <meta name="description" content={`Quién juega en Tuxland, la LAN party de la UC3M, el ${datos.fecha}.`} />
+    <meta name="description" content={descripcion} />
+    {Object.entries(og(abs, "Participantes · Tuxland", descripcion, "participantes/")).map(([k, v]) => <meta property={`og:${k}`} content={v} />)}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="robots" content="noindex" />{/* son usuarios y nombres de gente: que no salgan en un buscador */}
   </head>
   <body class="quienes">

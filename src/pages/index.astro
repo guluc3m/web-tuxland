@@ -8,7 +8,7 @@ import Pie from "../components/Pie.astro";
 import Rotulo from "../components/Rotulo.astro";
 import Tux from "../components/Tux.astro";
 import datos from "../datos.json";
-import { titulo, descripcion, resumen, evento } from "../seo";
+import { titulo, descripcion, evento, og } from "../seo";
 import portada from "../portada.json";
 import hoja from "../assets/bloques.svg?url&inline";
 import gul from "../assets/gul.png";
@@ -22,7 +22,6 @@ const dia = new Date(datos.fechaISO).toLocaleDateString("es", { weekday: "long",
 const lugar = `Aula ${datos.aula}, ${datos.campus}, ${datos.direccion.calle}, ${datos.direccion.cp} ${datos.direccion.ciudad}`;
 // hoja: los bloques con que salen los Tuxes y se rellena el botón
 const abs = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).href : ruta);
-const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titulo, description: descripcion, url: abs(""), image: abs("og.jpg"), "image:width": "1200", "image:height": "630", "image:alt": "Cuatro Tuxes al óleo con mandos y un teclado sobre el rótulo TUXLAND" };
 ---
 <!doctype html>
 <html lang="es" style={`--hoja:url("${hoja}")`}>
@@ -35,7 +34,7 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     {Astro.site && <link rel="canonical" href={abs("")} />}
-    {Object.entries(og).map(([k, v]) => <meta property={`og:${k}`} content={v} />)}
+    {Object.entries(og(abs)).map(([k, v]) => <meta property={`og:${k}`} content={v} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(evento(abs))} />
   </head>

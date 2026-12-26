@@ -6,6 +6,12 @@ const juegos = new Intl.ListFormat("es").format(datos.juegos.map((j) => j.nombre
 export const resumen = `Tuxland es la LAN party del GUL, el Grupo de Usuarios de Linux de la Universidad Carlos III de Madrid (UC3M). Hay torneos de ${juegos}. Es el ${datos.fecha}, en el aula ${datos.aula} del ${datos.campus}, y la entrada es gratuita.`;
 export const descripcion = `LAN party gratuita del GUL en la UC3M, ${datos.fecha}, aula ${datos.aula} (${datos.direccion.ciudad}). Torneos de ${juegos}.`;
 
+// Telegram, WhatsApp y los buscadores guardan la imagen y el sitemap por su dirección: si cambian, se sube este número y los vuelven a pedir
+export const version = "?v=2";
+export const imagen = `og.jpg${version}`;
+// Lo que sale al compartir una página
+export const og = (abs: (ruta: string) => string, title = titulo, description = descripcion, ruta = "") => ({ type: "website", locale: "es_ES", site_name: "Tuxland", title, description, url: abs(ruta), image: abs(imagen), "image:width": "1200", "image:height": "630", "image:alt": "Cuatro Tuxes al óleo con mandos y un teclado sobre el rótulo TUXLAND" });
+
 export const evento = (abs: (ruta: string) => string) => ({
   "@context": "https://schema.org",
   "@type": "Event",
@@ -16,7 +22,7 @@ export const evento = (abs: (ruta: string) => string) => ({
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   isAccessibleForFree: true,
   inLanguage: "es",
-  image: abs("og.jpg"),
+  image: abs(imagen),
   url: abs(""),
   location: {
     "@type": "Place",

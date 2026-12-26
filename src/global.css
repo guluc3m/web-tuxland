@@ -45,7 +45,7 @@ h1, h2, p { text-wrap: balance; }
 .rotulo .sombra { fill: var(--rojo-oscuro); animation: pon 1ms backwards 1.25s; }
 @keyframes pon { from { visibility: hidden; } }
 .datos { position: relative; width: 100%; margin-top: clamp(.75rem, 2.4svh, 1.5rem); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5rem 2rem; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.25; }
-.datos p:nth-child(2) { text-align: center; } .datos .boton { justify-self: end; }
+.datos p:nth-child(2) { text-align: center; } .ir { justify-self: end; display: flex; flex-wrap: wrap-reverse; justify-content: end; align-items: center; gap: 0 1.75rem; } .ir a:not(.boton) { padding: .4em 0; margin: -.3em 0; }
 .cuando { font-size: 1.5em; line-height: 1.1; white-space: nowrap; }
 .datos strong { font-weight: 400; font-size: 1.4em; }
 
@@ -102,13 +102,13 @@ canvas[data-pieza] { display: block; image-rendering: pixelated; }
   .texto { gap: .6rem; } .pieza canvas { width: min(30vw, 50svh); } .dice { margin-top: .4rem; } .juego dl { gap: 1.25rem; }
 }
 @media (max-aspect-ratio: 1) {
-  .portada { --u: min(196vw, 96svh); --arriba: calc((111svh - 19rem - var(--alto) * .9) / 2); }
+  .portada { --u: min(196vw, 96svh); --arriba: calc((111svh - 23.5rem - var(--alto) * .9) / 2); }
   .fondo { top: 0; }
   .ya .grupo { --b: 8px; }
   .escena { translate: -49% var(--arriba); }
   .grupo.teclado { translate: 21% 0; }
   .grupo.mando { translate: -29% 0; }
-  .datos { display: flex; flex-direction: column; text-align: center; } .cuando { font-size: 1.35em; }
+  .datos { display: flex; flex-direction: column; text-align: center; } .ir { flex-direction: column-reverse; } .cuando { font-size: 1.35em; }
   .juego > div { grid-template-columns: 1fr; align-content: start; gap: 0; container-type: size; }
   .juego h2 { font-size: min(19vw, 11svh); } #osu h2 { font-size: min(25vw, 14svh); } .texto { gap: 1.25rem; }
   .pieza { order: 0 !important; } .pieza canvas { width: min(320px, 82vw, 44svh); } .dice { margin-top: .5rem; } .juego dl { gap: 1.1rem; }

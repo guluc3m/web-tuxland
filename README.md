@@ -37,3 +37,7 @@ El cartel, los modelos y las pinturas originales no están en este repo.
 ## Créditos
 
 Organiza el Grupo de Usuarios de Linux de la UC3M. Modelo de Tux: mysterypancake, CC BY.
+
+## Licencia
+
+[GPL 3.0](LICENSE). El modelo de Tux conserva la suya, CC BY.

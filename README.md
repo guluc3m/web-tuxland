@@ -11,8 +11,10 @@ Hacen falta Node 22.12 o posterior y [pnpm](https://pnpm.io).
 ```sh
 pnpm install
 pnpm dev      # http://localhost:4321
-pnpm build    # deja la web en dist/
+pnpm build    # deja la web en dist/, para servirla en la raíz del dominio
 ```
+
+Si la web va en una carpeta (como `/tuxland/`), indica cuál con `BASE_PATH` al compilar: `BASE_PATH=/tuxland/ pnpm build`.
 
 ## Cambiar los datos
 

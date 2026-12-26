@@ -84,7 +84,7 @@ La segunda página (`/participantes/`, 2026-12-26). Aquí mandan los nombres; el
 - **Nombres:** `Nombre <usuario> Apellido`. El nombre, en cursiva. La flecha solo sale si hay enlace.
 - **Orden:** equipos, gente de cada asociación y «Por libre». Sin logo, las siglas en un cuadrado crema.
 - **Filtros:** son enlaces (`#osu`). Funcionan sin JS, se comparten y el botón de atrás los deshace. Al cambiar, el juego nuevo sube comiéndose al anterior en bloques.
-- **Sin nadie apuntado,** la página lo dice y lleva a los torneos. La portada la enlaza arriba, junto al botón, y en el cierre (Héctor, 2026-12-26): un enlace con flecha, para que el botón siga siendo lo principal. No la indexan los buscadores.
+- **Sin nadie apuntado,** la página lo dice y lleva a los torneos. La portada la enlaza arriba, junto al botón, y en el cierre (Héctor, 2026-12-26): un enlace con flecha, para que el botón siga siendo lo principal. Con el móvil tumbado no cabe a su lado y va arriba, frente al logo. No la indexan los buscadores.
 
 ## Imágenes y peso
 

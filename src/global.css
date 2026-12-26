@@ -8,8 +8,8 @@ a { color: inherit; text-underline-offset: .25em; }
 :focus-visible { outline: 3px solid var(--cian-claro); outline-offset: 4px; }
 img, svg { display: block; }
 h1, h2, p { text-wrap: balance; }
-/* se mueve con la página, y tramado.js lo recoloca en cada fotograma: así los Tuxes no se despegan del texto aunque el dedo corra más que el JS. Le sobra un 15 % arriba y abajo */
-#lienzo { position: absolute; top: 0; left: 0; width: 100%; height: 130lvh; z-index: -1; }
+/* se mueve con la página, y tramado.js lo recoloca en cada fotograma: así los Tuxes no se despegan del texto aunque el dedo corra más que el JS. Le sobra un 15 % arriba y abajo. overflow-anchor: Firefox lo tomaba de ancla y, al moverlo, arrastraba el scroll */
+#lienzo { position: absolute; top: 0; left: 0; width: 100%; height: 130lvh; z-index: -1; overflow-anchor: none; }
 /* se rellena por bloques, con la misma hoja que la entrada de los Tuxes (--hoja) */
 .boton { position: relative; z-index: 0; --b: 6px; display: inline-block; padding: .7em 1.4em; background: var(--crema); color: var(--negro); font-size: 1.25rem; text-decoration: none; transition: color .2s; }
 .boton::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--negro); mask: var(--hoja) 0 calc(var(--b) * -132) / calc(var(--b) * 24) calc(var(--b) * 132) repeat-x; transition: mask-position .35s steps(22); }
@@ -94,11 +94,16 @@ canvas[data-pieza] { display: block; image-rendering: pixelated; }
 .pie small { font-size: 1rem; }
 .pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; } .pie svg:not(.flecha) { display: inline-block; height: .85em; vertical-align: -.06em; margin: 0 .15em; fill: var(--rojo); }
 
+/* con el dedo, 44 px. Los del pie van en línea: crece la zona, no el renglón */
+@media (pointer: coarse) { .torneos a { display: inline-block; padding: .4em 0; } .tira-juegos a { height: 44px; } .pie a { padding: .85em 0; } }
+
 /* móvil tumbado */
 @media (max-height: 30rem) and (min-aspect-ratio: 1) {
   .datos { gap: 1rem; } .cuando { font-size: 1.2em; }
   .datos strong { font-size: 1em; }
-  .boton { padding: .5em 1em; }
+  .boton { padding: .5em 1em; white-space: nowrap; }
+  /* no cabe junto al botón sin subir el rótulo sobre los Tuxes: va arriba, frente al logo */
+  .datos { position: static; } .ir a:not(.boton) { position: absolute; top: clamp(1rem, 3svh, 2rem); right: var(--lado); margin: 0; }
   .texto { gap: .6rem; } .pieza canvas { width: min(30vw, 50svh); } .dice { margin-top: .4rem; } .juego dl { gap: 1.25rem; }
 }
 @media (max-aspect-ratio: 1) {

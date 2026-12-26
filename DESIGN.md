@@ -75,6 +75,17 @@ Es la versión principal, no un recorte de la de escritorio: los cuatro Tuxes se
 - Las piezas arrancan cuando su sección casi ha llegado (a menos de un cuarto de pantalla) y se ven enteras.
 - Ningún tamaño depende del alto de la ventana con `@media (max-height)` en vertical: la barra del navegador lo cambia a mitad de scroll. Se usa `@container`.
 
+## Participantes
+
+La segunda página (`/participantes/`, 2026-12-26). Aquí mandan los nombres; el cuadro acompaña.
+
+- **Una sección por juego**, con su color, su Tux y su mancha. A la izquierda, el juego, que se queda quieto; a la derecha, la gente. Cada color se deshace en el siguiente con el borde del cartel.
+- **La lista habla el idioma del juego:** en Counter-Strike, cada equipo es un cargador con una bala por persona; en Mario Kart, una parrilla de salida; en osu!, círculos unidos por su deslizador; en Pokémon, una bola; en Rocket League, un balón. Al pasar por encima, la marca hace su gesto, corto.
+- **Nombres:** `Nombre <usuario> Apellido`. El nombre, en cursiva. La flecha solo sale si hay enlace.
+- **Orden:** equipos, gente de cada asociación y «Por libre». Sin logo, las siglas en un cuadrado crema.
+- **Filtros:** son enlaces (`#osu`). Funcionan sin JS, se comparten y el botón de atrás los deshace. Al cambiar, el juego nuevo sube comiéndose al anterior en bloques.
+- **Sin nadie apuntado,** la página lo dice y lleva a los torneos. La portada la enlaza arriba, junto al botón, y en el cierre (Héctor, 2026-12-26): un enlace con flecha, para que el botón siga siendo lo principal. No la indexan los buscadores.
+
 ## Imágenes y peso
 
 El servidor es flojo: la portada no pasa de 200 KB en móvil ni de 300 en escritorio.

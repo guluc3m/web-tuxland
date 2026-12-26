@@ -1,12 +1,12 @@
 ---
 // Un Tux con el sitio donde está. Los dos los pinta tramado.js; sin lienzo se ve el Tux solo
 import { Picture } from "astro:assets";
-const { id, alt } = Astro.props;
+const { id, alt, ancho } = Astro.props; // ancho: el de sus tres fotogramas, si no es el de la portada
 const busca = (m: Record<string, { default: ImageMetadata }>) => Object.entries(m).find(([k]) => k.endsWith(`/${id}.webp`))?.[1].default;
 const tux = busca(import.meta.glob("../assets/juegos/*.webp", { eager: true })), lugar = busca(import.meta.glob("../assets/lugares/*.webp", { eager: true }));
 const dev = import.meta.env.DEV, formats = [dev ? "webp" : "avif"] as const;
 // El lienzo pinta a densidad 1,5 como mucho: pedir más ancho en pantallas densas es bajar y descomprimir píxeles que no se ven
-const sizes = "(max-width: 30rem) calc(min(38svh, 66vw) * 1.4), (max-aspect-ratio: 1) calc(min(38svh, 66vw) * 2), (min-resolution: 2x) calc(min(53svh, 29vw) * 2.2), calc(min(53svh, 29vw) * 3)";
+const sizes = ancho ?? "(max-width: 30rem) calc(min(38svh, 66vw) * 1.4), (max-aspect-ratio: 1) calc(min(38svh, 66vw) * 2), (min-resolution: 2x) calc(min(53svh, 29vw) * 2.2), calc(min(53svh, 29vw) * 3)";
 ---
 <div class="marco">
   {lugar && <Picture formats={formats} fallbackFormat="webp" class="lugar" src={lugar} alt="" width={480} quality={60} loading="lazy" fetchpriority="low" />}

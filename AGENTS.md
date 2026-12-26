@@ -1,9 +1,10 @@
 # Tuxland
 
-Web de la LAN party del GUL UC3M. Astro estático, CSS normal y dos scripts (`tramado.js`, el fondo; `piezas.js`, la pieza viva de cada juego). Sin React, Tailwind ni librerías de componentes: de un ejemplo de fuera se copia la idea, no sus dependencias.
+Web de la LAN party del GUL UC3M. Astro estático, CSS normal y tres scripts (`tramado.js`, el fondo; `piezas.js`, la pieza viva de cada juego; `participantes.js`, la página de participantes). Sin React, Tailwind ni librerías de componentes: de un ejemplo de fuera se copia la idea, no sus dependencias.
 
 - **`DESIGN.md` manda.** Léelo antes de tocar cualquier cosa visual. Si el código lo contradice, manda el documento. Una decisión nueva o un «esto no» de Héctor se apunta allí, con fecha.
 - **Datos** en `src/datos.json`. Lo que no está confirmado va en `null` y la web dice «por confirmar». No se inventan horarios, premios, plazas, asociaciones ni participantes.
+- **Participantes** en `src/participantes/participantes.yaml`, comprobado en `src/content.config.ts`. `ejemplo.yaml` es inventado y solo se ve en desarrollo: no debe acabar en `dist/`.
 - **Buscadores e IA** leen `src/seo.ts` (metadatos, evento, `llms.txt`), que sale de `datos.json`. `web` es la dirección final, con su carpeta y acabada en `/`: cambiarla ahí cambia todas las rutas. Si cambian la portada, la fecha o el aula, rehaz `public/og.jpg` con `arte/web/og.mjs`.
 - **Astro** cambia entre versiones: consulta la documentación de la instalada antes de usar una API de memoria.
 - **Código mínimo.** Primero HTML y CSS; JS solo si no llega. Sin abstracciones para un solo uso ni dependencias para lo que son diez líneas.

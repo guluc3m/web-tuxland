@@ -1,0 +1,194 @@
+---
+// Quién juega, con los datos de src/participantes/participantes.yaml. Con `pnpm dev`, /participantes/ejemplo/ enseña la lista de ejemplo
+import "@fontsource/share-tech-mono/400.css";
+import letra from "@fontsource/share-tech-mono/files/share-tech-mono-latin-400-normal.woff2?url";
+import "../../global.css";
+import { getEntry } from "astro:content";
+import Flecha from "../../components/Flecha.astro";
+import Pie from "../../components/Pie.astro";
+import Rotulo from "../../components/Rotulo.astro";
+import Tux from "../../components/Tux.astro";
+import datos from "../../datos.json";
+import hoja from "../../assets/bloques.svg?url&inline";
+
+export const getStaticPaths = () => [undefined, ...(import.meta.env.DEV ? ["ejemplo"] : [])].map((ejemplo) => ({ params: { ejemplo } }));
+const { ejemplo } = Astro.params, raiz = import.meta.env.BASE_URL;
+const { asociaciones, juegos } = (await getEntry("participantes", ejemplo ?? "participantes"))!.data;
+
+// La marca de cada persona, en la rejilla del tramado: C crema, L luz del fondo, R rojo, N negro
+const MARCAS: Record<string, string[]> = {
+  cs2: ["LLLLLCC.", "LLLLLCCC", "LLLLLCC."],
+  mariokart: ["....CC...", "L...CC...", "LRRRRRRR.", "RRRRRRRRR", ".CC...CC.", ".CC...CC."],
+  osu: ["..CCCC..", ".C....C.", "C......C", "C..LL..C", "C..LL..C", "C......C", ".C....C.", "..CCCC.."],
+  pokemon: ["..RRRR..", ".RRRRRR.", "RRRRRRRR", "NNNCCNNN", "CCCCCCCC", ".CCCCCC.", "..CCCC.."],
+  rocketleague: ["..CCCC..", ".CCNNCC.", "CCCNNCCC", "NCCCCCCN", "NCCNNCCN", "CCNNNNCC", ".CCNNCC.", "..CCCC.."],
+};
+const trazo = (m: string[], color: string) => m.flatMap((f, y) => [...f.matchAll(new RegExp(`${color}+`, "g"))].map((t) => `M${t.index} ${y}h${t[0].length}v1h-${t[0].length}z`)).join("");
+const siglas = (n: string) => n.split(/\s+/).filter((p) => /^[A-ZÁÉÍÓÚÑ\d]/.test(p)).map((p) => p[0]).join("").slice(0, 3) || n[0];
+const cuenta = (n: number, uno: string, varios: string) => (n === 1 ? `1 ${uno}` : `${n} ${varios}`);
+
+// Todo acaba en grupos con un título: los equipos, la gente de cada asociación y la que va por libre
+const secciones = datos.juegos.map((j) => {
+  const { equipos = [], personas = [] } = juegos[j.id] ?? {}, asoc = (id?: string) => (id ? asociaciones[id] : undefined);
+  const deAsoc = [...new Set(personas.flatMap((p) => p.asociacion ?? []))], libres = personas.filter((p) => !p.asociacion);
+  const grupos = [
+    ...equipos.map((e) => ({ titulo: e.nombre ?? asoc(e.asociacion)!.nombre, de: e.nombre && asoc(e.asociacion)?.nombre, asoc: asoc(e.asociacion), gente: e.miembros })),
+    ...deAsoc.map((id) => ({ titulo: asoc(id)!.nombre, de: undefined, asoc: asoc(id), gente: personas.filter((p) => p.asociacion === id) })),
+    ...(libres.length ? [{ titulo: equipos.length || deAsoc.length ? "Por libre" : undefined, de: undefined, asoc: undefined, gente: libres }] : []),
+  ];
+  const n = grupos.reduce((s, g) => s + g.gente.length, 0);
+  return { ...j, grupos, n, total: n ? [equipos.length && cuenta(equipos.length, "equipo", "equipos"), cuenta(n, "persona", "personas")].filter(Boolean).join(", ") : "Aún no hay nadie" };
+});
+// El borde con que cada color se deshace en el siguiente: el reparto del cartel (tramado.js), sin repetirse a lo ancho
+let semilla = 7; const azar = () => ((semilla = (semilla * 48271) % 2147483647) / 2147483647);
+const borde = Array.from({ length: 12 }, (_, y) => Array.from({ length: 200 }, () => (((12 - y) / 13) ** 1.5 > azar() ? "C" : ".")).join(""));
+const bordeUrl = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' shape-rendering='crispEdges'><path d='${trazo(borde, "C")}'/></svg>`)}`;
+const gente = new Set(secciones.flatMap((s) => s.grupos.flatMap((g) => g.gente.map((p) => p.usuario.toLowerCase())))).size;
+const parrilla = secciones.find((s) => s.id === "mariokart")!;
+---
+<!doctype html>
+<html lang="es" style={`--hoja:url("${hoja}");--borde:url("${bordeUrl}")`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#e62d1f" />
+    <link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${raiz}favicon.svg?v=2`} />
+    <title>Participantes · Tuxland</title>
+    <meta name="description" content={`Quién juega en Tuxland, la LAN party de la UC3M, el ${datos.fecha}.`} />
+    <meta name="robots" content="noindex" />{/* son usuarios y nombres de gente: que no salgan en un buscador */}
+  </head>
+  <body class="quienes">
+    <a class="saltar" href="#lista">Saltar a la lista</a>
+    <header class="cabeza">
+      <a class="casa" href={raiz} aria-label="Tuxland, ir a la portada"><Rotulo /></a>
+      <h1>Participantes</h1>
+      <p>{gente ? `${cuenta(gente, "persona", "personas")}, el ${datos.fecha}` : "Aún no hay nadie apuntado."}{ejemplo && <><br /><em>Datos de ejemplo</em></>}</p>
+    </header>
+    {gente ? <>
+      <nav class="filtros" aria-label="Juegos"><a href="#lista" aria-current="true">Todos</a>{secciones.map((s) => <a href={`#${s.id}`}>{s.nombre}</a>)}</nav>
+      <main id="lista">
+        {secciones.map((s) => (
+          <section id={s.id} data-fondo={s.fondo} style={`--fondo:${s.fondo}`}>
+            <svg class="oculto" width="0" height="0" aria-hidden="true"><symbol id={`marca-${s.id}`} viewBox={`0 0 ${MARCAS[s.id][0].length} ${MARCAS[s.id].length}`}>{["C", "L", "R", "N"].map((c) => <path class={c} d={trazo(MARCAS[s.id], c)} />)}</symbol></svg>
+            <header><h2>{s.nombre}</h2><p>{s.total}</p><Tux id={s.id} alt="" ancho="(max-aspect-ratio: 1) 110vw, 62vw" /></header>
+            <div class="grupos">
+              {s.grupos.map((g) => (
+                <div class="equipo">
+                  {g.titulo && <h3>{g.asoc && (g.asoc.logo ? <img src={`${raiz}asociaciones/${g.asoc.logo}`} alt="" width="56" height="56" loading="lazy" /> : <span class="siglas" aria-hidden="true">{siglas(g.asoc.nombre)}</span>)}<span>{g.titulo}{g.de && <small>{g.de}</small>}</span></h3>}
+                  <ul>{g.gente.map((p) => { const A = p.enlace ? "a" : "span"; return (
+                    <li><svg class="marca" style={`--w:${MARCAS[s.id][0].length};--h:${MARCAS[s.id].length}`} aria-hidden="true"><use href={`#marca-${s.id}`} /></svg><A class="quien" href={p.enlace}><span>{p.nombre && <><em>{p.nombre}</em>{" "}</>}<span class="usuario">{p.usuario}</span>{p.apellido && <>{" "}<em>{p.apellido}</em></>}{p.enlace && <Flecha dice="Ver su perfil" />}</span></A></li>); })}</ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </main>
+    </> : (
+      <main id="lista" class="vacia"><section data-fondo={parrilla.fondo} style={`--fondo:${parrilla.fondo}`}>
+        <div><p>{datos.inscripcion ? "La inscripción está abierta." : <>La inscripción aún no está abierta. Se avisará en el <a href="https://www.instagram.com/guluc3m/">Instagram del GUL<Flecha /></a>.</>}</p>
+          <a class="boton" href={datos.inscripcion ?? `${raiz}#cs2`}>{datos.inscripcion ? "Apúntate" : "Ver torneos"}<Flecha /></a></div>
+        <Tux id="mariokart" alt={parrilla.alt} />
+      </section></main>
+    )}
+    <footer><Pie /></footer>
+    <script>import "../../participantes.js";</script>
+  </body>
+</html>
+
+<style is:global>
+  .quienes { --b: 12px; --barra: 3.5rem; background: var(--negro); }
+  .quienes :is(h1, h2, h3) { font-weight: 400; letter-spacing: -.045em; line-height: .9; }
+  .quienes .rotulo * { animation: none; }
+  /* cada color se deshace por abajo en el siguiente, con los bloques de la portada */
+  .cabeza, .quienes section { position: relative; background: var(--grano, none) var(--fondo, var(--rojo)); } .quienes section { overflow-x: clip; }
+  .cabeza::after, .quienes section::after { content: ""; position: absolute; z-index: 1; inset: 100% 0 auto; height: calc(var(--b) * 12); background: inherit; mask: var(--borde) calc(var(--b) * var(--d, 0)) 0 / calc(var(--b) * 200) 100% repeat-x; pointer-events: none; }
+  .quienes section:nth-child(1) { --d: 47; } .quienes section:nth-child(2) { --d: 101; } .quienes section:nth-child(3) { --d: 23; } .quienes section:nth-child(4) { --d: 148; } .quienes section:nth-child(5) { --d: 76; }
+
+  .cabeza { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: clamp(2rem, 9svh, 6rem) 2rem; padding: clamp(1rem, 3svh, 2rem) var(--lado) 1.5rem; }
+  .casa { grid-column: 1 / -1; width: clamp(9rem, 15vw, 14rem); padding: .5rem 0; }
+  .cabeza h1 { font-size: min(11vw, 34svh); margin-left: -.05em; }
+  .cabeza p { font-size: 1.5rem; line-height: 1.25; text-align: right; padding-bottom: .4em; min-width: 16ch; }
+
+  .filtros { position: sticky; z-index: 3; top: 0; display: flex; gap: 0 2rem; height: var(--barra); padding: 0 var(--lado); background: var(--grano, none) var(--rojo); overflow-x: auto; scrollbar-width: none; font-size: 1.5rem; letter-spacing: -.02em; view-transition-name: filtros; }
+  .filtros a { display: flex; align-items: center; gap: .6rem; white-space: nowrap; text-decoration: none; }
+  .filtros a::before { content: ""; width: 8px; height: 8px; background: currentColor; opacity: .5; } .filtros [aria-current]::before { height: 20px; opacity: 1; }
+  .filtros a:focus-visible { outline-offset: -4px; }
+  .cabeza:has(+ .filtros)::after { top: calc(100% + var(--barra)); }
+
+  /* el filtro es la dirección (#osu): funciona sin JS, se puede compartir y vuelve atrás con el navegador */
+  #lista:has(> :target) > section:not(:target) { display: none; }
+  .quienes section, #lista { scroll-margin-top: var(--barra); }
+  .quienes section { display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr); gap: 0 calc(var(--lado) * 1.5); padding: calc(var(--b) * 14) var(--lado) 6rem; } .quienes section:target { min-height: calc(100svh - var(--barra)); }
+  .quienes section > header { position: sticky; top: calc(var(--barra) + 2.5rem); align-self: start; }
+  .quienes section h2 { font-size: min(6vw, 13svh); max-width: 8.4ch; margin-left: -.04em; } .quienes #osu h2 { font-size: min(9vw, 19svh); }
+  .quienes header > p { font-size: 1.5rem; } .quienes section > header > p { margin-top: 1rem; font-style: italic; }
+  .quienes .marco { --m: min(17vw, 36svh); height: var(--m); top: 0; left: 0; margin: 2.5rem 0 0 calc(var(--m) * .34); } .quienes #cs2 .marco { left: 0; margin-left: calc(var(--m) * .16); }
+  .quienes .tux { animation: pelea 1.3s steps(1) infinite; }
+  .quienes canvas.lugar { visibility: visible; image-rendering: pixelated; }
+
+  .grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); align-content: start; gap: 3.5rem 2.5rem; }
+  .equipo:only-child, .equipo:has(> ul:first-child) { grid-column: 1 / -1; }
+  .equipo h3 { display: flex; align-items: center; gap: 1rem; min-height: 56px; margin-bottom: 1rem; font-size: 2.25rem; line-height: 1; text-wrap: balance; }
+  .equipo h3 small { display: block; margin-top: .3rem; font-size: 1.5rem; font-style: italic; letter-spacing: 0; }
+  .equipo h3 :is(img, .siglas) { flex: none; width: 56px; height: 56px; object-fit: contain; } .siglas { display: grid; place-items: center; background: var(--crema); color: var(--negro); font-size: 1.5rem; letter-spacing: 0; }
+  .equipo ul { position: relative; list-style: none; padding: 0; font-size: 1.5rem; line-height: 1.25; }
+  .equipo li { position: relative; display: grid; grid-template-columns: 27px minmax(0, 1fr); align-items: center; gap: .5rem; min-height: 44px; }
+  .marca { justify-self: center; width: calc(var(--w) * 3px); height: calc(var(--h) * 3px); shape-rendering: crispEdges; }
+  .C { fill: var(--crema); } .L { fill: var(--luz); } .R { fill: var(--rojo); } .N { fill: var(--negro); }
+  .quien { position: relative; z-index: 0; justify-self: start; display: flex; align-items: center; padding: .3rem .5rem; overflow-wrap: anywhere; text-decoration: none; }
+  a.quien { min-height: 44px; }
+  .usuario::before { content: "<"; content: "<" / ""; } .usuario::after { content: ">"; content: ">" / ""; }
+
+  /* con enlace: se rellena por bloques, como el botón */
+  a.quien::before { content: ""; position: absolute; inset: 0; z-index: -1; --b: 6px; background: var(--crema); mask: var(--hoja) 0 calc(var(--b) * -132) / calc(var(--b) * 24) calc(var(--b) * 132) repeat-x; transition: mask-position .25s steps(16); }
+  a.quien:active { color: var(--negro); } a.quien:active::before { mask-position: 0 calc(var(--b) * -108); }
+
+  /* lo que tiene de cada juego su lista */
+  #cs2 { --luz: #3f9f9f; --medio: #0b484e; } #pokemon { --luz: #3f9f9f; --medio: #0b484e; } #mariokart { --luz: #647a80; --medio: #17252a; } :is(#osu, #rocketleague) { --luz: #ff9d85; --medio: #9c1a12; }
+  /* un cargador: una bala por persona */
+  #cs2 .equipo ul::before { content: ""; position: absolute; inset: 6px auto 6px -3px; width: 33px; background: var(--medio); }
+  /* un deslizador: los círculos van unidos */
+  #osu .equipo ul::before { content: ""; position: absolute; inset: 22px auto 22px 7.5px; width: 12px; background: var(--medio); } #osu .marca { background: var(--fondo); }
+  /* la parrilla de salida: dos filas, la segunda media plaza por detrás, y la raya de cada plaza */
+  #mariokart .equipo { grid-column: 1 / -1; } #mariokart ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; padding-bottom: 2.75rem; }
+  #mariokart li { padding-top: .5rem; min-height: 64px; background: linear-gradient(var(--luz) 0 0) 0 0 / 100% 3px no-repeat, linear-gradient(var(--luz) 0 0) 0 0 / 3px 18px no-repeat, linear-gradient(var(--luz) 0 0) 100% 0 / 3px 18px no-repeat; grid-template-columns: 42px minmax(0, 1fr); } #mariokart li:nth-child(even) { translate: 0 2.75rem; }
+
+  @media (hover: hover) {
+    a.quien:hover { color: var(--negro); } a.quien:hover::before { mask-position: 0 calc(var(--b) * -108); }
+    .equipo li:hover .marca { animation: var(--gesto) .4s; }
+    #cs2 { --gesto: sale-bala steps(4); } #mariokart { --gesto: arranca steps(4); } #osu { --gesto: cierra steps(5); } #pokemon { --gesto: tiembla steps(1); } #rocketleague { --gesto: rueda steps(4); }
+  }
+  @keyframes sale-bala { 60%, 90% { translate: 27px 0; opacity: 0; } 91% { translate: 0; opacity: 0; } }
+  @keyframes arranca { 30% { translate: -3px 0; } 70% { translate: 9px 0; } }
+  @keyframes cierra { from { scale: 1.75; } }
+  @keyframes tiembla { 20%, 60% { rotate: -18deg; } 40%, 80% { rotate: 18deg; } }
+  @keyframes rueda { to { rotate: 1turn; } }
+
+  /* al cambiar de juego, el nuevo sube comiéndose al anterior en bloques */
+  ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(root) { z-index: 1; --b: max(12px, 100vh / 118); mask: var(--hoja) 0 0 / calc(var(--b) * 24) calc(var(--b) * 132) repeat-x; animation: se-va .7s steps(66) both; }
+  ::view-transition-old(filtros) { display: none; }
+  @keyframes se-va { to { mask-position: 0 calc(var(--b) * -132); } }
+
+  .quienes .vacia section { grid-template-columns: 1fr 1fr; align-items: center; padding-bottom: 4rem; min-height: 70svh; } .vacia p { font-size: 1.75rem; line-height: 1.3; margin-bottom: 1.5rem; max-width: 26ch; } .quienes .vacia .marco { justify-self: center; --m: min(31vw, 50svh); margin: 0; }
+  .quienes footer { padding: calc(var(--b) * 13) var(--lado) 2rem; }
+
+  @media (max-aspect-ratio: 1) {
+    .quienes { --b: 8px; }
+    .cabeza { grid-template-columns: 1fr; gap: 1.5rem; } .cabeza h1 { font-size: 14.2vw; } .cabeza p { text-align: left; }
+    .filtros { gap: 0 1.5rem; }
+    .quienes section { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-content: start; padding-bottom: 4rem; }
+    .quienes section > header { position: relative; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+    .quienes section h2 { font-size: 12.5vw; } .quienes #osu h2 { font-size: 20vw; } .quienes section > header > p { grid-row: 2; margin-top: .75rem; }
+    .quienes .marco, .quienes #cs2 .marco { --m: 28vw; grid-row: 1 / 3; grid-column: 2; margin: 0 calc(var(--m) * .36 - var(--lado)) 0 0; } .quienes #cs2 .marco { margin-right: calc(var(--m) * .55 - var(--lado)); }
+    .grupos { gap: 2.5rem; } .equipo h3 { font-size: 2rem; }
+    .quienes .vacia section { grid-template-columns: 1fr; } .quienes .vacia .marco { --m: 56vw; grid-area: auto; order: -1; margin: 1rem 0 0; }
+  }
+  /* parrilla estrecha: una sola fila en zigzag */
+  @media (max-aspect-ratio: 1), (max-width: 68rem) {
+    #mariokart ul { grid-template-columns: 1fr; gap: .75rem; padding: 0; } #mariokart li { width: 88%; } #mariokart li:nth-child(even) { translate: 13.6% 0; }
+  }
+  @media (max-height: 30rem) and (min-aspect-ratio: 1) { .cabeza { gap: .5rem 2rem; } .cabeza h1 { font-size: 10vw; } .quienes { --b: 8px; --barra: 2.75rem; } }
+  @media (prefers-reduced-motion: reduce) { .quienes :is(.tux, .marca) { animation: none !important; } .quien::before { transition: none !important; } }
+</style>

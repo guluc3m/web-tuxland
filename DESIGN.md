@@ -119,3 +119,4 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-26: el icono de la web es la T del rótulo, celda a celda, con la sombra en negro (`public/favicon.svg`). A un solo color, una raya fina separa la letra de la sombra (`public/marca.svg`).
 - 2026-12-26: pegatina troquelada y pin de 58 mm (`arte/pegatina_pin/`): el grupo entero de la portada, un trozo del fondo que se deshace en bloques y TUXLAND abajo, sobre rojo. En el pin, TUXLAND se curva un poco siguiendo el borde: solo ahí.
 - 2026-12-26: scroll con ratón más corto: la portada mide `130svh` y cada juego `120svh`; la franja no pasa de media pantalla y va en la junta de las dos secciones. Se queda la inercia: Héctor probó sin ella y la prefiere con ella.
+- 2026-12-26: lo pendiente de cada juego dice «TBD» delante del cursor (antes, solo el cursor). El lector de pantalla sigue diciendo «por confirmar».

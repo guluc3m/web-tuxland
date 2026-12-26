@@ -67,7 +67,7 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
             <div class="texto">
               <h2>{j.nombre}</h2>
               <div class="pieza"><canvas data-pieza={j.id} width="80" height={j.pieza} aria-hidden="true"></canvas>{j.dice && <p class="dice" aria-hidden="true">{j.dice}</p>}</div>
-              <dl>{["horario", "formato", "equipos"].map((k) => <div><dt>{k}</dt><dd>{j[k] ?? <><span class="oculto">por confirmar</span><i class="cursor"></i></>}</dd></div>)}</dl>
+              <dl>{["horario", "formato", "equipos"].map((k) => <div><dt>{k}</dt><dd>{j[k] ?? <><span class="oculto">por confirmar</span><span aria-hidden="true">TBD<i class="cursor"></i></span></>}</dd></div>)}</dl>
             </div>
             <Tux id={j.id} alt={j.alt} />
           </div>

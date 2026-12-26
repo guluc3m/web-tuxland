@@ -3,6 +3,8 @@ import "@fontsource/share-tech-mono/400.css";
 import letra from "@fontsource/share-tech-mono/files/share-tech-mono-latin-400-normal.woff2?url";
 import "../global.css";
 import { Picture } from "astro:assets";
+import Flecha from "../components/Flecha.astro";
+import Pie from "../components/Pie.astro";
 import Rotulo from "../components/Rotulo.astro";
 import Tux from "../components/Tux.astro";
 import datos from "../datos.json";
@@ -55,7 +57,7 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
         <div class="datos">
           <p><span class="cuando">{dia} {datos.fecha}</span><br />aula {datos.aula}, {datos.direccion.ciudad}</p>
           <p><strong>ENTRADA GRATUITA</strong><br />la LAN party de la UC3M</p>
-          <a class="boton" href={datos.inscripcion ?? "#cs2"}>{datos.inscripcion ? "Apúntate" : "Ver torneos"}</a>
+          <a class="boton" href={datos.inscripcion ?? "#cs2"}>{datos.inscripcion ? <>Apúntate<Flecha /></> : "Ver torneos"}</a>
         </div>
       </div>
     </header>
@@ -79,14 +81,13 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
         <div>
           <h2>{dia} {datos.fecha}</h2>
           <p class="resumen">Aula {datos.aula}, {datos.campus}<br />{datos.direccion.calle}<br />{datos.direccion.cp} {datos.direccion.ciudad}</p>
-          <p class="acciones"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${datos.direccion.calle}, ${datos.direccion.ciudad}`)}`}>Ver en el mapa</a> <button data-copia={lugar}>Copiar dirección</button> <a href="tuxland.ics" download>Añadir al calendario</a></p>
+          <p class="acciones"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${datos.direccion.calle}, ${datos.direccion.ciudad}`)}`}>Ver en el mapa<Flecha /></a> <button data-copia={lugar}>Copiar dirección</button> <a href="tuxland.ics" download>Añadir al calendario</a></p>
           <ul class="torneos">{datos.juegos.map((j) => <li><a href={`#${j.id}`}>{j.nombre}</a></li>)}</ul>
-          {datos.inscripcion ? <a class="boton" href={datos.inscripcion}>Apúntate</a> : <p class="aviso">La inscripción aún no está abierta. Se avisará en el <a href="https://www.instagram.com/guluc3m/">Instagram del GUL</a>.</p>}
+          {datos.inscripcion ? <a class="boton" href={datos.inscripcion}>Apúntate<Flecha /></a> : <p class="aviso">La inscripción aún no está abierta. Se avisará en el <a href="https://www.instagram.com/guluc3m/">Instagram del GUL<Flecha /></a>.</p>}
         </div>
         <div class="podio"><Tux id="trofeo" alt="Tux celebrando con un trofeo en alto" /><canvas data-pieza="cuadro" width="64" height="21" aria-hidden="true"></canvas></div>
       </div>
-      <div class="pie"><small>Organiza el <a href="https://gul.uc3m.es">GUL UC3M</a>. Modelo de Tux: mysterypancake, CC BY.</small>
-        <small>made with <svg viewBox="0 0 7 6" role="img" aria-label="cariño" shape-rendering="crispEdges"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" /></svg> by <a href="https://github.com/toriomg">toriomg</a></small></div>
+      <Pie />
     </footer>
     <script>import "../tramado.js"; import "../piezas.js";</script>
   </body>

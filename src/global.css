@@ -4,6 +4,7 @@ html { background: var(--rojo); color: var(--crema); scrollbar-color: var(--crem
 body { font: 1.125rem/1.5 "Share Tech Mono", monospace; overflow-x: clip; }
 ::selection { background: var(--crema); color: var(--rojo-oscuro); }
 a { color: inherit; text-underline-offset: .25em; }
+.une { font-size: 0; white-space: nowrap; } .flecha { display: inline-block; width: 10px; height: 10px; margin-left: 8px; fill: currentColor; }
 :focus-visible { outline: 3px solid var(--cian-claro); outline-offset: 4px; }
 img, svg { display: block; }
 h1, h2, p { text-wrap: balance; }
@@ -90,8 +91,8 @@ canvas[data-pieza] { display: block; image-rendering: pixelated; }
 .acciones > * { font: inherit; color: inherit; background: none; border: 0; padding: .6rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
 .torneos { list-style: none; padding: 0; margin-bottom: 1.5rem; } .torneos a { text-decoration: none; }
 @media (hover: hover) { .torneos a:hover { text-decoration: underline; } }
-.fin small { font-size: 1rem; }
-.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; } .pie svg { display: inline-block; height: .85em; vertical-align: -.06em; margin: 0 .15em; fill: var(--rojo); }
+.pie small { font-size: 1rem; }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; } .pie svg:not(.flecha) { display: inline-block; height: .85em; vertical-align: -.06em; margin: 0 .15em; fill: var(--rojo); }
 
 /* móvil tumbado */
 @media (max-height: 30rem) and (min-aspect-ratio: 1) {

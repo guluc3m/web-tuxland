@@ -1,0 +1,5 @@
+---
+// La flecha de los enlaces que llevan a otra página. Va pegada a la última palabra con un espacio duro sin ancho y nowrap: nunca se queda sola en una línea ni la pilla el subrayado. Sin salto al final del archivo, que saldría como un espacio
+const { dice } = Astro.props;
+---
+<span class="une">{"\u00a0"}<svg class="flecha" viewBox="0 0 5 5" shape-rendering="crispEdges" role={dice && "img"} aria-label={dice} aria-hidden={dice ? undefined : "true"}><path d="M1 0h4v4H4V1H1zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z" /></svg></span>

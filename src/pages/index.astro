@@ -79,7 +79,7 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
         <div>
           <h2>{dia} {datos.fecha}</h2>
           <p class="resumen">Aula {datos.aula}, {datos.campus}<br />{datos.direccion.calle}<br />{datos.direccion.cp} {datos.direccion.ciudad}</p>
-          <p class="acciones"><a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${datos.direccion.calle}, ${datos.direccion.ciudad}`)}`}>Ver en el mapa</a> <button data-copia={lugar}>Copiar dirección</button> <a href="tuxland.ics" download>Añadir al calendario</a></p>
+          <p class="acciones"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${datos.direccion.calle}, ${datos.direccion.ciudad}`)}`}>Ver en el mapa</a> <button data-copia={lugar}>Copiar dirección</button> <a href="tuxland.ics" download>Añadir al calendario</a></p>
           <ul class="torneos">{datos.juegos.map((j) => <li><a href={`#${j.id}`}>{j.nombre}</a></li>)}</ul>
           {datos.inscripcion ? <a class="boton" href={datos.inscripcion}>Apúntate</a> : <p class="aviso">La inscripción aún no está abierta. Se avisará en el <a href="https://www.instagram.com/guluc3m/">Instagram del GUL</a>.</p>}
         </div>

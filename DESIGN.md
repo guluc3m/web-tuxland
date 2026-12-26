@@ -116,3 +116,5 @@ Ojos vivos, sin párpados. Aletas que agarran de verdad y brazos de largo natura
 - 2026-12-26: cartel nuevo (`arte/cartel_v2/`), con el granulado y la pintura de la web. Borde de línea discontinua fina en lugar del marco A. Orden de lectura: Tuxland, «la LAN party de la UC3M» (única negrita, solo en el cartel), «ENTRADA GRATUITA», día y aula, juegos. Bajo el número, en pequeño, «aula» y «EPS · Leganés».
 - 2026-12-26: el QR del cartel va en negro sobre blanco. Es la única excepción a la paleta: en crema sobre rojo hay lectores que no lo leen.
 - 2026-12-26: el logo del GUL de la portada enlaza a gul.uc3m.es.
+- 2026-12-26: el icono de la web es la T del rótulo, celda a celda, con la sombra en negro (`public/favicon.svg`). A un solo color, una raya fina separa la letra de la sombra (`public/marca.svg`).
+- 2026-12-26: pegatina troquelada y pin de 58 mm (`arte/pegatina_pin/`): el grupo entero de la portada, un trozo del fondo que se deshace en bloques y TUXLAND abajo, sobre rojo. En el pin, TUXLAND se curva un poco siguiendo el borde: solo ahí.

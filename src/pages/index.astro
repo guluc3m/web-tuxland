@@ -81,7 +81,7 @@ const og = { type: "website", locale: "es_ES", site_name: "Tuxland", title: titu
         <div>
           <h2>{dia} {datos.fecha}</h2>
           <p class="resumen">Aula {datos.aula}, {datos.campus}<br />{datos.direccion.calle}<br />{datos.direccion.cp} {datos.direccion.ciudad}</p>
-          <p class="acciones"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${datos.direccion.calle}, ${datos.direccion.ciudad}`)}`}>Ver en el mapa<Flecha /></a> <button data-copia={lugar}>Copiar dirección</button> <a href="tuxland.ics" download>Añadir al calendario</a> <a href="participantes/">Ver participantes<Flecha /></a></p>
+          <p class="acciones"><a href="https://www.openstreetmap.org/search?lat=40.334196&lon=-3.765336&zoom=19#map=19/40.334195/-3.765335">Ver en el mapa<Flecha /></a> <button data-copia={lugar}>Copiar dirección</button> <a href="tuxland.ics" download>Añadir al calendario</a> <a href="participantes/">Ver participantes<Flecha /></a></p>
           <ul class="torneos">{datos.juegos.map((j) => <li><a href={`#${j.id}`}>{j.nombre}</a></li>)}</ul>
           {datos.inscripcion ? <a class="boton" href={datos.inscripcion}>Apúntate<Flecha /></a> : <p class="aviso">La inscripción aún no está abierta. Se avisará en el <a href="https://www.instagram.com/guluc3m/">Instagram del GUL<Flecha /></a>.</p>}
         </div>

@@ -19,10 +19,10 @@ for (const s of document.querySelectorAll("section[data-fondo]")) {
   s.style.setProperty("--grano", s.dataset.fondo === "#e62d1f" ? claro : oscuro);
   const img = s.querySelector("img.lugar"), tonos = TONOS[s.dataset.fondo].map((t) => [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16)));
   const trama = () => {
-    if (!img.clientWidth) return; const W = Math.round(img.clientWidth / 3), H = Math.round(W * img.naturalHeight / img.naturalWidth), [c, x] = lienzo(W, H); x.drawImage(img, 0, 0, W, H);
+    if (!img.clientWidth || !img.naturalWidth || img.nextElementSibling) return; const W = Math.round(img.clientWidth / 3), H = Math.round(W * img.naturalHeight / img.naturalWidth), [c, x] = lienzo(W, H); x.drawImage(img, 0, 0, W, H);
     const d = x.getImageData(0, 0, W, H), p = d.data, azar = Array.from({ length: Math.ceil(W / 4) * Math.ceil(H / 4) }, Math.random), ve = azar.map((z, i) => { const n = Math.ceil(W / 4), X = Math.min(W - 1, i % n * 4 + 2), Y = Math.min(H - 1, Math.floor(i / n) * 4 + 2); return p[(Y * W + X) * 4 + 3] / 255 > z * .98 + .01; });
     for (let i = 0; i < W * H; i++) { const X = i % W, Y = Math.floor(i / W), v = p[i * 4] / 127.5; p.set(tonos[v < 1 ? +(v > bayer(X & 7, Y & 7)) : 1 + (v - 1 > bayer(X & 7, Y & 7))], i * 4); p[i * 4 + 3] = ve[(Y >> 2) * Math.ceil(W / 4) + (X >> 2)] ? 255 : 0; }
     x.putImageData(d, 0, 0); c.className = "lugar"; c.setAttribute("aria-hidden", "true"); img.after(c);
   };
-  if (img.complete && img.naturalWidth) trama(); else img.addEventListener("load", trama, { once: true });
+  img.addEventListener("load", trama); new ResizeObserver(trama).observe(img); // si cargó escondida por un filtro, se pinta al verse
 }

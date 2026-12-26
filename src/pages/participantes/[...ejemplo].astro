@@ -102,7 +102,7 @@ const parrilla = secciones.find((s) => s.id === "mariokart")!;
   .quienes .rotulo * { animation: none; }
   /* cada color se deshace por abajo en el siguiente, con los bloques de la portada */
   .cabeza, .quienes section { position: relative; background: var(--grano, none) var(--fondo, var(--rojo)); } .quienes section { overflow-x: clip; }
-  .cabeza::after, .quienes section::after { content: ""; position: absolute; z-index: 1; inset: 100% 0 auto; height: calc(var(--b) * 12); background: inherit; mask: var(--borde) calc(var(--b) * var(--d, 0)) 0 / calc(var(--b) * 200) 100% repeat-x; pointer-events: none; }
+  .cabeza::after, .quienes section::after { content: ""; position: absolute; z-index: 1; inset: 100% 0 auto; margin-top: -1px; height: calc(var(--b) * 12); background: inherit; mask: var(--borde) calc(var(--b) * var(--d, 0)) 0 / calc(var(--b) * 200) 100% repeat-x; pointer-events: none; }
   .quienes section:nth-child(1) { --d: 47; } .quienes section:nth-child(2) { --d: 101; } .quienes section:nth-child(3) { --d: 23; } .quienes section:nth-child(4) { --d: 148; } .quienes section:nth-child(5) { --d: 76; }
 
   .cabeza { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: clamp(2rem, 9svh, 6rem) 2rem; padding: clamp(1rem, 3svh, 2rem) var(--lado) 1.5rem; }
@@ -120,7 +120,7 @@ const parrilla = secciones.find((s) => s.id === "mariokart")!;
   #lista:has(> :target) > section:not(:target) { display: none; }
   .quienes section, #lista { scroll-margin-top: var(--barra); }
   .quienes section { display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr); gap: 0 calc(var(--lado) * 1.5); padding: calc(var(--b) * 14) var(--lado) 6rem; } .quienes section:target { min-height: calc(100svh - var(--barra)); }
-  .quienes section > header { position: sticky; top: calc(var(--barra) + 2.5rem); align-self: start; }
+  .quienes section > header { position: sticky; top: calc(var(--barra) + 2.5rem); align-self: start; display: grid; }
   .quienes section h2 { font-size: min(6vw, 13svh); max-width: 8.4ch; margin-left: -.04em; } .quienes #osu h2 { font-size: min(9vw, 19svh); }
   .quienes header > p { font-size: 1.5rem; } .quienes section > header > p { margin-top: 1rem; font-style: italic; }
   .quienes .marco { --m: min(17vw, 36svh); height: var(--m); top: 0; left: 0; margin: 2.5rem 0 0 calc(var(--m) * .34); } .quienes #cs2 .marco { left: 0; margin-left: calc(var(--m) * .16); }
@@ -181,9 +181,9 @@ const parrilla = secciones.find((s) => s.id === "mariokart")!;
     .quienes section { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-content: start; padding-bottom: 4rem; }
     .quienes section > header { position: relative; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
     .quienes section h2 { font-size: 12.5vw; } .quienes #osu h2 { font-size: 20vw; } .quienes section > header > p { grid-row: 2; margin-top: .75rem; }
-    .quienes .marco, .quienes #cs2 .marco { --m: 28vw; grid-row: 1 / 3; grid-column: 2; margin: 0 calc(var(--m) * .36 - var(--lado)) 0 0; } .quienes #cs2 .marco { margin-right: calc(var(--m) * .55 - var(--lado)); }
+    .quienes .marco, .quienes #cs2 .marco { --m: 25vw; grid-row: 1 / 3; grid-column: 2; margin: 0 calc(var(--m) * .36 - var(--lado)) 0 0; } .quienes #cs2 .marco { margin-right: calc(var(--m) * .55 - var(--lado)); }
     .grupos { gap: 2.5rem; } .equipo h3 { font-size: 2rem; }
-    .quienes .vacia section { grid-template-columns: 1fr; } .quienes .vacia .marco { --m: 56vw; grid-area: auto; order: -1; margin: 1rem 0 0; }
+    .quienes .vacia section { grid-template-columns: 1fr; } .quienes .vacia .marco { --m: 56vw; grid-area: auto; order: -1; margin: 1rem 0 calc(var(--m) * .12); }
   }
   /* parrilla estrecha: una sola fila en zigzag */
   @media (max-aspect-ratio: 1), (max-width: 68rem) {

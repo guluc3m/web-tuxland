@@ -17,7 +17,7 @@ Cada fase acaba en algo que se puede ver y validar antes de empezar la siguiente
 Astro estático, TypeScript, pnpm y Node 22, como la web del GUL. CSS normal con variables, como hackuc3m: sin Tailwind, sin React, sin librería de componentes.
 
 ```
-web-lan-party/
+web-tuxland/
   astro.config.mjs  package.json  tsconfig.json  .nvmrc  .gitignore
   PRODUCT.md  DESIGN.md  PLAN.md
   public/            favicon, imagen para compartir

@@ -1,0 +1,33 @@
+# Quién juega en Tuxland. De aquí sale /participantes/.
+#
+# Solo se publica el usuario. El nombre y el apellido, únicamente si esa persona lo ha autorizado.
+#
+# Una persona puede ser solo su usuario:
+#   - tuxito
+# o una ficha, con lo que haga falta:
+#   - usuario: tuxito
+#     nombre: Nombre
+#     apellido: Apellido
+#     asociacion: gul             # una de la lista de abajo
+#     enlace: https://…           # su perfil o sus estadísticas
+#
+# Un usuario que sea solo números va entre comillas: "1337"
+# En ejemplo.yaml hay una lista completa. Se ve con `pnpm dev`, en /participantes/ejemplo/
+
+asociaciones:
+  # gul:
+  #   nombre: GUL UC3M
+  #   logo: gul.svg               # opcional, en public/asociaciones/
+
+# Cada juego admite `equipos` (con sus `miembros`) y `personas`, que van por su cuenta
+juegos:
+  cs2:
+    equipos:
+  mariokart:
+    personas:
+  osu:
+    personas:
+  pokemon:
+    personas:
+  rocketleague:
+    equipos:

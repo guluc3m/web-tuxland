@@ -1,0 +1,93 @@
+# Datos inventados para ver el diseño con gente. No se publican: solo salen con `pnpm dev`, en /participantes/ejemplo/
+asociaciones:
+  uno:
+    nombre: Asociación Uno
+  dos:
+    nombre: Club de Ejemplo
+  tres:
+    nombre: Asociación con un nombre bastante largo
+
+juegos:
+  cs2:
+    equipos:
+      - asociacion: uno
+        miembros:
+          - usuario: segfault
+            nombre: Nombre
+            apellido: Apellido
+            enlace: https://example.com/segfault
+          - usuario: rm_rf
+          - kernelpanic
+          - usuario: sudo_su
+            nombre: Nombre
+            apellido: Apellido
+          - "1337"
+      - nombre: Pantalla Azul
+        miembros:
+          - usuario: nullptr
+            enlace: https://example.com/nullptr
+          - usuario: usuario_de_los_que_no_caben
+            nombre: María del Carmen
+            apellido: Apellido Compuesto
+          - core_dumped
+          - grep
+      - nombre: Los del fondo
+        asociacion: tres
+        miembros: [ctrl_z, ping, usr_bin, alt_f4, "404"]
+  mariokart:
+    personas:
+      - usuario: tortuga
+        asociacion: dos
+        nombre: Nombre
+        apellido: Apellido
+      - usuario: derrape
+        asociacion: dos
+      - usuario: platano
+        enlace: https://example.com/platano
+      - ultima_vuelta
+      - usuario: motor150
+        nombre: Nombre
+        apellido: Apellido
+      - rebufo
+      - atajo
+      - usuario: rueda_pinchada
+        enlace: https://example.com/rueda
+      - semaforo
+  osu:
+    personas:
+      - usuario: combo
+        asociacion: uno
+        enlace: https://example.com/combo
+      - usuario: tableta
+        nombre: Nombre
+        apellido: Apellido
+      - slider
+      - usuario: doblete
+        enlace: https://example.com/doblete
+      - aro
+  pokemon:
+    personas:
+      - usuario: hierba_alta
+        asociacion: tres
+      - usuario: critico
+        asociacion: tres
+        nombre: Nombre
+        apellido: Apellido
+      - usuario: turno_uno
+        enlace: https://example.com/turno
+      - repartir
+      - ps_menos_uno
+      - usuario: cambio
+        nombre: Nombre
+        apellido: Apellido
+  rocketleague:
+    equipos:
+      - nombre: Poste
+        asociacion: uno
+        miembros: [voladora, sin_turbo, { usuario: larguero, enlace: "https://example.com/larguero" }]
+      - nombre: Fuera de juego
+        miembros:
+          - usuario: chilena
+            nombre: Nombre
+            apellido: Apellido
+          - rebote
